@@ -1,0 +1,30 @@
+아래 요청으로 만들 {fw} 앱을 브라우저에서 직접 눌러 보며 확인하는 동작 테스트(app.test.js)를 작성해.
+
+[요청]
+{task}
+
+[형식 — 이 형식만]
+test('테스트 이름', async ({ page, assert }) => {
+  // page: Playwright Page (앱이 막 열린 상태), assert: node:assert/strict
+});
+
+[규칙]
+- 각 test 는 앱을 새로 연 상태에서 시작해(앞 테스트의 결과가 남지 않음).
+- 요소는 사람이 보는 기준으로 찾아: page.getByRole('button', { name: '추가' }), page.getByPlaceholder('…'), page.getByText('…'), page.getByRole('heading'), page.getByRole('listitem'), page.locator('input').
+- 요청에 적힌 문구가 있으면 그 문구로 찾아. 요청에 없는 문구는 짐작하지 말고 역할(button·textbox·listitem)이나 locator 로 찾아.
+- 동작: .click() .fill('값') .press('Enter') .check() .selectOption('값').
+- 확인: assert.equal(await locator.count(), 숫자, '이유'), assert.ok((await locator.textContent()).includes('값'), '이유'), assert.equal(await locator.inputValue(), '값', '이유').
+- 요청에서 확실한 동작만 검사(예: 추가하면 목록이 1개 늘어남, 지우면 줄어듦, 계산 결과 숫자). 색·크기·정확한 문장은 검사하지 마.
+- 요청에 적히지 않은 동작은 절대 검사하지 마 — 예: 빈 입력일 때 경고 메시지, Enter 키로 추가, 정렬·저장·확인 창. 요청이 "추가 버튼"이면 버튼만, "Enter"라고 했을 때만 Enter.
+- placeholder·제목 문구가 요청에 없으면 정확한 문구로 찾지 말고 page.getByRole('textbox')·page.locator('input') 처럼 찾아.
+- 테스트 2~5개. assert 메시지는 한국어로 무엇이 틀렸는지.
+- require·import·process·eval·constructor 금지, 대괄호 접근은 숫자 첨자만(list[0]). 반복은 for…of 배열로.
+- 코드만 ```js 블록 하나로 답해.
+
+[예시 — 카운터 앱]
+```js
+test('+1 을 누르면 숫자가 1 오른다', async ({ page, assert }) => {
+  await page.getByRole('button', { name: '+1' }).click();
+  assert.ok((await page.getByRole('heading').textContent()).includes('1'), '한 번 누른 뒤 1 이 보여야 함');
+});
+```

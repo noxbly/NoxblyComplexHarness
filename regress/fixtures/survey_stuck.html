@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>고객 만족도 설문조사</title>
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --bg-color: #f9fafb;
+            --card-bg: #ffffff;
+            --text-color: #1f2937;
+            --border-radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 40px auto;
+            padding: 0 16px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .description {
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 32px;
+            color: #4b5563;
+        }
+
+        .progress-container {
+            margin-bottom: 32px;
+            background-color: #e5e7eb;
+            border-radius: 999px;
+            height: 12px;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            height: 100%;
+            background-color: var(--primary-color);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 32px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid #e5e7eb;
+        }
+
+        .question-block {
+            display: none;
+        }
+
+        .question-block.active {
+            display: block;
+        }
+
+        .question-text {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 32px;
+            gap: 16px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: #e5e7eb;
+            color: var(--text-color);
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .result-item {
+            margin-bottom: 16px;
+            padding: 16px;
+            background-color: #f3f4f6;
+            border-radius: 8px;
+        }
+
+        .error-msg {
+            color: #dc2626;
+            font-size: 14px;
+            margin-top: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>고객 만족도 설문조사</h1>
+        <p class="description">서비스 개선을 위해 소중한 의견을 들려주세요.</p>
+
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+
+        <div class="card">
+            <form id="survey-form">
+                <!-- Question 1: Rating -->
+                <div class="question-block active" data-step="1">
+                    <p class="question-text">1. 전반적인 서비스 품질에 얼마나 만족하시나요?</p>
+                    <div class="options-group">
+                        <label class="option-item"><input type="radio" name="q1" value="1"> 1점 (매우 불만족)</label>
+                        <label class="option-item"><input type="radio" name="q1" value="2"> 2점</label>
+                        <label class="option-item"><input type="radio" name="q1" value="3"> 3점</label>
+                        <label class="option-item"><input type="radio" name="q1" value="4"> 4점</label>
+                        <label class="option-item"><input type="radio" name="q1" value="5"> 5점 (매우 만족)</label>
+                    </div>
+                    <p class="error-msg" id="error-q1">점수를 선택해 주세요.</p>
+                </div>
+
+                <!-- Question 2: Rating -->
+                <div class="question-block" data-step="2">
+                    <p class="question-text">2. 응대 속도에 대해 어떻게 생각하시나요?</p>
+                    <div class="options-group">
+                        <label class="option-item"><input type="radio" name="q2" value="1"> 1점 (매우 느림)</label>
+                        <label class="option-item"><input type="radio" name="q2" value="2"> 2점</label>
+                        <label class="option-item"><input type="radio" name="q2" value="3"> 3점</label>
+                        <label class="option-item"><input type="radio" name="q2" value="4"> 4점</label>
+                        <label class="option-item"><input type="radio" name="q2" value="5"> 5점 (매우 빠름)</label>
+                    </div>
+                    <p class="error-msg" id="error-q2">점수를 선택해 주세요.</p>
+                </div>
+
+                <!-- Question 3: Rating -->
+                <div class="question-block" data-step="3">
+                    <p class="question-text">3. 직원들의 친절도에 대해 어떻게 생각하시나요?</p>
+                    <div class="options-group">
+                        <label class="option-item"><input type="radio" name="q3" value="1"> 1점 (불친절)</label>
+                        <label class="option-item"><input type="radio" name="q3" value="2"> 2점</label>
+                        <label class="option-item"><input type="radio" name="q3" value="3"> 3점</label>
+                        <label class="option-item"><input type="radio" name="q3" value="4"> 4점</label>
+                        <label class="option-item"><input type="radio" name="q3" value="5"> 5점 (매우 친절)</label>
+                    </div>
+                    <p class="error-msg" id="error-q3">점수를 선택해 주세요.</p>
+                </div>
+
+                <!-- Question 4: Multiple Choice -->
+                <div class="question-block" data-step="4">
+                    <p class="question-text">4. 이용하신 서비스 중 가장 좋았던 기능은 무엇인가요? (중복 선택 가능)</p>
+                    <div class="options-group">
+                        <label class="option-item"><input type="checkbox" name="q4" value="빠른 배송"> 빠른 배송</label>
+                        <label class="option-item"><input type="checkbox" name="q4" value="품질"> 우수한 품질</label>
+                        <label class="option-item"><input type="checkbox" name="q4" value="가격"> 합리적인 가격</label>
+                        <label class="option-item"><input type="checkbox" name="q4" value="디자인"> 세련된 디자인</label>
+                    </div>
+                </div>
+
+                <!-- Question 5: Textarea -->
+                <div class="question-block" data-step="5">
+                    <p class="question-text">5. 추가로 건의하고 싶은 의견이 있으신가요?</p>
+                    <label for="q5">의견 입력</label>
+                    <textarea id="q5" name="q5" placeholder="자유롭게 의견을 작성해 주세요."></textarea>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="button-group" id="nav-buttons">
+                    <button type="button" class="btn-secondary" id="prev-btn" style="visibility: hidden;">이전</button>
+                    <button type="button" class="btn-primary" id="next-btn">다음</button>
+                </div>
+
+                <!-- Result Screen -->
+                <div class="question-block" id="result-screen">
+                    <div id="result-content"></div>
+                    <div class="button-group">
+                        <button type="button" class="btn-primary" id="restart-btn">처음부터 다시</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 5;
+        const form = document.getElementById('survey-form');
+        const progressBar = document.getElementById('progress-bar');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const restartBtn = document.getElementById('restart-btn');
+
+        const questions = document.querySelectorAll('.question-block');
+        const navButtons = document.getElementById('nav-buttons');
+        const resultScreen = document.getElementById('result-screen');
+
+        // Initialize
+        updateUI();
+
+        nextBtn.addEventListener('click', () => {
+            if (validateStep(currentStep)) {
+                if (currentStep < totalSteps) {
+                    currentStep++;
+                    updateUI();
+                } else {
+                    showResult();
+                }
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                updateUI();
+            }
+        });
+
+        restartBtn.addEventListener('click', () => {
+            // Reset form
+            form.reset();
+            currentStep = 1;
+            showResult(); // This will be overridden by the logic to show first page
+            // Actually, we need to reset the view
+            renderStep(1);
+        });
+
+        function validateStep(step) {
+            const block = document.querySelector(`.question-block[data-step="${step}"]`);
+            const errorMsg = block.querySelector('.error-msg');
+            
+            if (errorMsg) {
+                errorMsg.style.display = 'block';
+                return false;
+            }
+
+            // Check if any radio button in this step is checked
+            const radios = block.querySelectorAll('input[type="radio"]');
+            for (let r of radios) {
+                if (r.checked) {
+                    errorMsg.style.display = 'none';
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        function updateUI() {
+            // Hide all blocks
+            questions.forEach(block => {
+                block.classList.remove('active');
+            });
+
+            // Show current block
+            const currentBlock = document.querySelector(`.question-block[data-step="${currentStep}"]`);
+            currentBlock.classList.add('active');
+
+            // Update Progress
+            const progress = (currentStep / totalSteps) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            // Update Buttons
+            prevBtn.style.visibility = currentStep === 1 ? 'hidden' : 'visible';
+            nextBtn.textContent = currentStep === totalSteps ? '제출' : '다음';
+
+            // Scroll to top of card
+            document.querySelector('.card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showResult() {
+            // Hide navigation buttons
+            navButtons.style.display = 'none';
+            
+            // Calculate average
+            let totalScore = 0;
+            let count = 0;
+            const formData = new FormData(form);
+            
+            const results = [];
+            results.push({ q: "1. 서비스 품질", a: formData.get('q1') });
+            results.push({ q: "2. 응대 속도", a: formData.get('q2') });
+            results.push({ q: "3. 직원 친절도", a: formData.get('q3') });
+            
+            const q4Values = formData.getAll('q4');
+            results.push({ q: "4. 좋았던 기능", a: q4Values.length > 0 ? q4Values.join(', ') : '없음' });
+            results.push({ q: "5. 추가 의견", a: formData.get('q5') || '없음' });
+
+            // Calculate average for the first 3 questions
+            for (let i = 1; i <= 3; i++) {
+                const val = parseInt(formData.get(`q${i}`));
+                if (!isNaN(val)) {
+                    totalScore += val;
+                    count++;
+                }
+            }
+
+            const average = count > 0 ? (totalScore / count).toFixed(1) : 0;
+
+            const content = document.getElementById('result-content');
+            content.innerHTML = `
+                <div class="result-item">
+                    <strong>평균 점수:</strong> ${average} / 5.0
+                </div>
+                ${results.map(res => `
+                    <div class="result-item">
+                        <strong>${res.q}:</strong> ${res.a}
+                    </div>
+                `).join('')}
+            `;
+
+            // Show result screen
+            questions.forEach(block => block.classList.remove('active'));
+            resultScreen.classList.add('active');
+            
+            // Hide progress bar
+            progressBar.style.width = '100%';
+        }
+
+        function renderStep(step) {
+            // Reset UI for restart
+            navButtons.style.display = 'flex';
+            resultScreen.classList.remove('active');
+            questions.forEach(block => block.classList.remove('active'));
+            
+            currentStep = step;
+            updateUI();
+        }
+    </script>
+</body>
+</html>

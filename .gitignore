@@ -1,0 +1,56 @@
+.aider*
+node_modules/
+shot_*.png
+_check.js
+_extract.js
+.env
+harness.log
+aider-*.log
+msg-*.txt
+iter-*.*
+/runs/
+/.viz-users.json
+/.viz-db-config.json
+/.viz-db-config.json.tmp
+/.viz-patches.json
+/.viz-patches.json.tmp
+/.viz-harness.json
+/.viz-harness.json.tmp
+/.viz-notify.json
+/.viz-notify.json.tmp
+/.viz-templates.json
+/.viz-templates.json.tmp
+/.viz-git.json
+/.viz-git.json.tmp
+
+# JUnit 콘솔 실행 jar 등 받아 쓰는 도구 (harness.py --install-junit)
+/tools/
+
+# 마이그레이션 진단에 올린 프로젝트·보고서 (12-26)
+/migrations/
+
+# 회귀 시험(12-28): 작업 폴더·결과(기준 baseline-*.json 만 남기고 싶으면 직접 git add -f)
+/regress/.work/
+/regress/results/
+
+# 코드 어시스턴트에 올린 프로젝트·대화 (12-31)
+/assist/
+
+# 코드 어시스턴트 용어 자동 사전(승인한 낱말 짝, 01-01)
+/.viz-assist-glossary.json
+/.viz-assist-glossary.json.tmp
+
+# VS Code Java 확장이 시험 예제를 Gradle 프로젝트로 열며 만드는 임시 폴더
+/regress/assist/fixtures/*/.gradle/
+/regress/assist/fixtures/*/build/
+
+# 파이썬 바이트코드(안에 만든 PC 의 폴더 경로가 들어감)
+__pycache__/
+*.pyc
+
+# 접속 허용 IP 목록(환경설정 → 접속 허용 IP)
+/.viz-ip-allow.json
+/.viz-ip-allow.json.tmp
+
+# VS Code Java 확장이 시험 예제를 열며 만드는 빌드 폴더
+/regress/assist/fixtures/*/bin/

@@ -1,0 +1,808 @@
+{
+  "about": "코드 어시스턴트 파일 고르기·프로젝트 요약 평가(2027-01-01) — node regress/assist-eval.js. pick: 자동으로 고른 파일(읽을 양 '적게' = 3개)에 expect 중 하나라도 있으면 맞음, card: 프로젝트 요약에 이 정규식이 있으면 맞음. 실제 사용에서 틀린 질문을 찾으면 여기에 더하고, 규칙을 고친 뒤 다시 돌려 나빠진 것이 없는지 볼 것",
+  "pick": [
+    {
+      "fixture": "maven-pki",
+      "q": "jdk 버전을 알려죠",
+      "expect": [
+        "pom.xml"
+      ],
+      "card": "Java: 1\\.8  ← pom\\.xml:13"
+    },
+    {
+      "fixture": "maven-pki",
+      "q": "java 버젼은?",
+      "expect": [
+        "pom.xml"
+      ],
+      "card": "Java: 1\\.8"
+    },
+    {
+      "fixture": "maven-pki",
+      "q": "스프링 부트 버전은?",
+      "expect": [
+        "pom.xml"
+      ],
+      "card": "Spring Boot: 2\\.7\\.18"
+    },
+    {
+      "fixture": "maven-pki",
+      "q": "springboot 버전을 알려죠",
+      "expect": [
+        "pom.xml"
+      ],
+      "card": "Spring Boot: 2\\.7\\.18"
+    },
+    {
+      "fixture": "maven-pki",
+      "q": "로그인 처리는 어디서 하나요?",
+      "expect": [
+        "src/main/java/com/ex/pki/web/LoginController.java",
+        "src/main/java/com/ex/pki/config/SecurityConfig.java"
+      ]
+    },
+    {
+      "fixture": "maven-pki",
+      "q": "인증서 발급은 어디서 해?",
+      "expect": [
+        "src/main/java/com/ex/pki/cert/CertIssueService.java"
+      ]
+    },
+    {
+      "fixture": "maven-pki",
+      "q": "DB 연결 설정은 어디에 있어?",
+      "expect": [
+        "src/main/resources/application.yml"
+      ]
+    },
+    {
+      "fixture": "maven-pki",
+      "q": "서버 포트가 몇 번이야?",
+      "expect": [
+        "src/main/resources/application.yml"
+      ]
+    },
+    {
+      "fixture": "maven-pki",
+      "q": "이 프로젝트 시작 지점은?",
+      "expect": [],
+      "card": "PkiApplication\\.java \\(@SpringBootApplication\\)"
+    },
+    {
+      "fixture": "gradle-boot3",
+      "q": "자바 버전",
+      "expect": [
+        "build.gradle"
+      ],
+      "card": "Java: 17"
+    },
+    {
+      "fixture": "gradle-boot3",
+      "q": "스프링부트 버전",
+      "expect": [
+        "build.gradle"
+      ],
+      "card": "Spring Boot: 3\\.3\\.4"
+    },
+    {
+      "fixture": "gradle-boot3",
+      "q": "주문은 어떻게 처리돼?",
+      "expect": [
+        "src/main/java/com/ex/shop/order/OrderService.java",
+        "src/main/java/com/ex/shop/order/OrderController.java"
+      ]
+    },
+    {
+      "fixture": "gradle-boot3",
+      "q": "결제 요청은 어디서 보내?",
+      "expect": [
+        "src/main/java/com/ex/shop/payment/PaymentClient.java"
+      ]
+    },
+    {
+      "fixture": "node-next",
+      "q": "next 버전 알려줘",
+      "expect": [
+        "package.json"
+      ],
+      "card": "Next\\.js: 14\\.2\\.3"
+    },
+    {
+      "fixture": "node-next",
+      "q": "node 버전은?",
+      "expect": [
+        "package.json"
+      ],
+      "card": "Node: >=18\\.17"
+    },
+    {
+      "fixture": "node-next",
+      "q": "장바구니 합계 계산은?",
+      "expect": [
+        "lib/cart.ts"
+      ]
+    },
+    {
+      "fixture": "node-next",
+      "q": "API 호출은 어디서 해?",
+      "expect": [
+        "lib/api.ts"
+      ]
+    }
+  ],
+  "more": [
+    {
+      "fixture": "maven-pki",
+      "answer": "[더 읽기: pom.xml, LoginController.java]",
+      "already": [],
+      "expect": [
+        "pom.xml",
+        "src/main/java/com/ex/pki/web/LoginController.java"
+      ]
+    },
+    {
+      "fixture": "maven-pki",
+      "answer": "주어진 파일에서는 확인할 수 없습니다. `pom.xml` 파일을 확인해 보세요.",
+      "already": [],
+      "expect": [
+        "pom.xml"
+      ]
+    },
+    {
+      "fixture": "maven-pki",
+      "answer": "주어진 파일에서는 확인할 수 없습니다. pom.xml 이나 build.gradle 을 확인해 보세요.",
+      "already": [],
+      "expect": [
+        "pom.xml"
+      ]
+    },
+    {
+      "fixture": "maven-pki",
+      "answer": "로그인은 `LoginController.java:9` 에서 처리합니다.",
+      "already": [],
+      "expect": []
+    },
+    {
+      "fixture": "maven-pki",
+      "answer": "[더 읽기: nothing.xml]",
+      "already": [],
+      "expect": []
+    },
+    {
+      "fixture": "maven-pki",
+      "answer": "확인할 수 없습니다. pom.xml 을 보세요.",
+      "already": [
+        "pom.xml"
+      ],
+      "expect": []
+    },
+    {
+      "fixture": "maven-pki",
+      "q": "로그인에 성공하면 어느 주소로 이동해?",
+      "answer": "주어진 파일에서는 확인할 수 없습니다.",
+      "already": [
+        "src/main/java/com/ex/pki/web/LoginController.java"
+      ],
+      "expectAny": [
+        "src/main/java/com/ex/pki/config/SecurityConfig.java"
+      ]
+    },
+    {
+      "fixture": "maven-pki",
+      "q": "로그인에 성공하면 어느 주소로 이동해?",
+      "answer": "로그인에 성공하면 `/certs` 로 이동합니다 (`SecurityConfig.java:12`).",
+      "already": [
+        "src/main/java/com/ex/pki/web/LoginController.java"
+      ],
+      "expect": []
+    }
+  ],
+  "learn": [
+    {
+      "fixture": "maven-pki",
+      "teach": {
+        "q": "발급한 인증서 정보는 어디에 저장해?",
+        "files": [
+          "src/main/java/com/ex/pki/entity/IssuedCert.java"
+        ]
+      },
+      "q": "발급한 인증서 정보 저장은 어디서?",
+      "expectAfter": [
+        "src/main/java/com/ex/pki/entity/IssuedCert.java"
+      ]
+    },
+    {
+      "fixture": "gradle-boot3",
+      "teach": {
+        "q": "결제 금액은 어디서 계산해?",
+        "files": [
+          "src/main/java/com/ex/shop/payment/PaymentClient.java"
+        ],
+        "weight": -1
+      },
+      "q": "결제 금액 계산은 어디서 해?",
+      "notAfter": [
+        "src/main/java/com/ex/shop/payment/PaymentClient.java"
+      ]
+    },
+    {
+      "fixture": "maven-pki",
+      "teach": {
+        "q": "발급한 인증서 정보는 어디에 저장해?",
+        "files": [
+          "src/main/java/com/ex/pki/entity/IssuedCert.java"
+        ],
+        "weight": -1
+      },
+      "then": {
+        "q": "발급한 인증서 정보 저장은 어디서?",
+        "files": [
+          "src/main/java/com/ex/pki/entity/IssuedCert.java"
+        ]
+      },
+      "q": "발급한 인증서 정보 저장 위치",
+      "expectAfter": [
+        "src/main/java/com/ex/pki/entity/IssuedCert.java"
+      ]
+    }
+  ],
+  "quotes": [
+    {
+      "fixture": "maven-pki",
+      "files": [
+        "src/main/java/com/ex/pki/config/SecurityConfig.java"
+      ],
+      "out": "src/main/java/com/ex/pki/config/SecurityConfig.java:12| http.formLogin().loginPage(\"/login\").defaultSuccessUrl(\"/certs\");",
+      "ok": true
+    },
+    {
+      "fixture": "maven-pki",
+      "files": [
+        "src/main/java/com/ex/pki/web/LoginController.java"
+      ],
+      "out": "LoginController.java:9| return \"/certs\";",
+      "ok": false,
+      "note": "지어낸 줄"
+    },
+    {
+      "fixture": "maven-pki",
+      "files": [
+        "src/main/java/com/ex/pki/web/LoginController.java"
+      ],
+      "out": "근거 없음",
+      "ok": false
+    },
+    {
+      "fixture": "maven-pki",
+      "files": [],
+      "card": true,
+      "out": "(프로젝트 요약):| - Java: 1.8  ← pom.xml:13 (java.version)",
+      "ok": true
+    },
+    {
+      "fixture": "maven-pki",
+      "files": [
+        "src/main/java/com/ex/pki/entity/IssuedCert.java"
+      ],
+      "out": "`IssuedCert.java:4` - private String serial;",
+      "ok": true
+    },
+    {
+      "fixture": "maven-pki",
+      "files": [
+        "src/main/java/com/ex/pki/entity/IssuedCert.java"
+      ],
+      "out": "private String serial;",
+      "ok": true,
+      "note": "경로 없이 내용만"
+    },
+    {
+      "fixture": "maven-pki",
+      "files": [
+        "src/main/java/com/ex/pki/entity/IssuedCert.java"
+      ],
+      "out": "IssuedCert.java:4| serial",
+      "ok": false,
+      "note": "8글자 미만(낱말 하나)은 근거로 안 침"
+    }
+  ],
+  "notes": [
+    {
+      "fixture": "maven-pki",
+      "teach": {
+        "q": "로그인에 성공하면 어느 주소로 이동해?",
+        "text": "로그인 성공 후 /certs 로 이동 — SecurityConfig.java:12"
+      },
+      "similar": "로그인 성공하면 어디로 가?",
+      "other": "서버 포트가 몇 번이야?",
+      "learnFile": "src/main/java/com/ex/pki/config/SecurityConfig.java"
+    }
+  ],
+  "glossary": [
+    {
+      "fixture": "maven-pki",
+      "note": {
+        "q": "발급한 인증서 시리얼 번호는 어느 필드야?",
+        "text": "IssuedCert.java:4 의 serial 필드"
+      },
+      "expectCandidate": [
+        "시리얼",
+        "serial"
+      ],
+      "q": "시리얼 번호 필드가 있는 클래스는?",
+      "expectAfter": [
+        "src/main/java/com/ex/pki/entity/IssuedCert.java"
+      ]
+    }
+  ],
+  "real": [
+    {
+      "fixture": "maven-pki",
+      "q": "jdk 버전을 알려죠",
+      "keys": [
+        "1.8"
+      ],
+      "files": [
+        "pom.xml"
+      ]
+    },
+    {
+      "fixture": "maven-pki",
+      "q": "스프링 부트 버전은?",
+      "keys": [
+        "2.7.18"
+      ]
+    },
+    {
+      "fixture": "maven-pki",
+      "q": "로그인에 성공하면 어느 주소로 이동해?",
+      "keys": [
+        "/certs"
+      ],
+      "files": [
+        "src/main/java/com/ex/pki/config/SecurityConfig.java"
+      ]
+    },
+    {
+      "fixture": "maven-pki",
+      "q": "발급한 인증서의 시리얼 번호는 어느 필드에 담겨?",
+      "keys": [
+        "serial"
+      ],
+      "files": [
+        "src/main/java/com/ex/pki/entity/IssuedCert.java"
+      ]
+    },
+    {
+      "fixture": "maven-pki",
+      "q": "서버 포트가 몇 번이야?",
+      "keys": [
+        "8080"
+      ],
+      "files": [
+        "src/main/resources/application.yml"
+      ]
+    },
+    {
+      "fixture": "gradle-boot3",
+      "q": "결제 요청은 어디서 보내?",
+      "keys": [
+        "PaymentClient"
+      ],
+      "files": [
+        "src/main/java/com/ex/shop/payment/PaymentClient.java"
+      ]
+    },
+    {
+      "fixture": "node-next",
+      "q": "장바구니 합계는 어떻게 계산해?",
+      "keys": [
+        "price",
+        "qty"
+      ],
+      "files": [
+        "lib/cart.ts"
+      ]
+    }
+  ],
+  "models": {
+    "classify": [
+      {
+        "q": "jdk 버전을 알려죠",
+        "type": "version"
+      },
+      {
+        "q": "서버 포트가 몇 번이야?",
+        "type": "config"
+      },
+      {
+        "q": "결제 요청은 어디서 보내?",
+        "type": "where"
+      },
+      {
+        "q": "장바구니 합계는 어떻게 계산해?",
+        "type": "explain"
+      },
+      {
+        "q": "이 클래스 이름 뭐야",
+        "type": "other"
+      }
+    ],
+    "recommend": [
+      {
+        "name": "둘 다 잘하면 빠른 1.5b",
+        "type": "where",
+        "installed": [
+          "qwen2.5-coder:1.5b",
+          "qwen2.5-coder:7b"
+        ],
+        "fallback": "qwen2.5-coder:7b",
+        "expect": "qwen2.5-coder:1.5b",
+        "reason": "faster",
+        "samples": [
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            false,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "where",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "where",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "where",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "where",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "where",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "where",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "where",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "where",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "where",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ]
+        ]
+      },
+      {
+        "name": "1.5b 가 많이 틀리면 7b",
+        "type": "explain",
+        "installed": [
+          "qwen2.5-coder:1.5b",
+          "qwen2.5-coder:7b"
+        ],
+        "fallback": "qwen2.5-coder:1.5b",
+        "expect": "qwen2.5-coder:7b",
+        "reason": "best",
+        "samples": [
+          [
+            "explain",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:1.5b",
+            false,
+            12
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:1.5b",
+            false,
+            12
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:1.5b",
+            false,
+            12
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:1.5b",
+            false,
+            12
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:1.5b",
+            false,
+            12
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "explain",
+            "qwen2.5-coder:7b",
+            false,
+            40
+          ]
+        ]
+      },
+      {
+        "name": "표본 3개 미만이면 기본 모델",
+        "type": "config",
+        "installed": [
+          "qwen2.5-coder:1.5b",
+          "qwen2.5-coder:7b"
+        ],
+        "fallback": "qwen2.5-coder:7b",
+        "expect": "qwen2.5-coder:7b",
+        "reason": "nodata",
+        "samples": [
+          [
+            "config",
+            "qwen2.5-coder:1.5b",
+            true,
+            10
+          ],
+          [
+            "config",
+            "qwen2.5-coder:1.5b",
+            true,
+            10
+          ]
+        ]
+      },
+      {
+        "name": "설치 안 된 모델은 안 고름",
+        "type": "where",
+        "installed": [
+          "qwen2.5-coder:7b"
+        ],
+        "fallback": "qwen2.5-coder:7b",
+        "expect": "qwen2.5-coder:7b",
+        "samples": [
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:1.5b",
+            true,
+            12
+          ],
+          [
+            "where",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "where",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ],
+          [
+            "where",
+            "qwen2.5-coder:7b",
+            true,
+            40
+          ]
+        ]
+      }
+    ]
+  }
+}

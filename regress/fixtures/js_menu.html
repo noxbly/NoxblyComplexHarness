@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>카페 메뉴판</title>
+    <style>
+        :root {
+            --primary-color: #6f4e37;
+            --bg-color: #f9f9f9;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        h1 {
+            font-size: 32px;
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            font-size: 16px;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .menu-card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-card h3 {
+            font-size: 20px;
+            margin: 0 0 8px 0;
+        }
+
+        .menu-card p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 16px;
+        }
+
+        .menu-card .price {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+        }
+
+        .add-btn {
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .order-section {
+            margin-top: 60px;
+            padding: 32px;
+            background: #eee;
+            border-radius: 16px;
+        }
+
+        .order-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .total-price {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: right;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>☕ 카페 메뉴판</h1>
+
+    <div class="filter-buttons">
+        <button class="filter-btn active" onclick="filterMenu('all', this)">전체</button>
+        <button class="filter-btn" onclick="filterMenu('coffee', this)">커피</button>
+        <button class="filter-btn" onclick="filterMenu('drink', this)">음료</button>
+        <button class="filter-btn" onclick="filterMenu('dessert', this)">디저트</button>
+    </div>
+
+    <div id="menu-container" class="menu-grid">
+        <!-- 메뉴 아이템이 여기에 동적으로 생성됩니다 -->
+    </div>
+
+    <div class="order-section">
+        <h2>🛒 주문 목록</h2>
+        <div id="order-list-container">
+            <p>주문 내역이 없습니다.</p>
+        </div>
+        <div class="total-price" id="total-price">총 합계: 0원</div>
+    </div>
+</div>
+
+<script>
+    const menuData = [
+        { id: 1, category: 'coffee', name: '아메리카노', desc: '깊고 진한 풍미의 기본 커피', price: 4500 },
+        { id: 2, category: 'coffee', name: '카페라떼', desc: '부드러운 우유와 에스프레소의 조화', price: 5000 },
+        { id: 3, category: 'coffee', name: '바닐라라떼', desc: '달콤한 바닐라 향이 가득한 라떼', price: 5500 },
+        { id: 4, category: 'coffee', name: '카푸치노', desc: '풍부한 거품이 매력적인 커피', price: 5000 },
+        { id: 5, category: 'drink', name: '자몽에이드', desc: '상큼하고 시원한 자몽 에이드', price: 6000 },
+        { id: 6, category: 'drink', name: '딸기스무디', desc: '달콤한 딸기가 듬뿍 들어간 스무디', price: 6500 },
+        { id: 7, category: 'drink', name: '녹차라떼', desc: '진한 말차의 풍미가 느껴지는 라떼', price: 6000 },
+        { id: 8, category: 'drink', name: '블루레몬에이드', desc: '청량함이 터지는 블루 레몬', price: 6000 },
+        { id: 9, category: 'dessert', name: '초코쿠키', desc: '겉바속촉의 정석 초코 쿠키', price: 2500 },
+        { id: 10, category: 'dessert', name: '치즈케이크', desc: '부드럽고 꾸덕한 치즈 케이크', price: 4500 },
+        { id: 11, category: 'dessert', name: '마카롱', desc: '다양한 맛의 프랑스 전통 과자', price: 2000 },
+        { id: 12, category: 'dessert', name: '크로플', desc: '바삭한 크로와상과 와플의 만남', price: 3500 }
+    ];
+
+    let currentOrder = [];
+
+    function displayMenu(filter = 'all') {
+        const container = document.getElementById('menu-container');
+        container.innerHTML = '';
+        
+        const filteredData = filter === 'all' 
+            ? menuData 
+            : menuData.filter(item => item.category === filter);
+
+        filteredData.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'menu-card';
+            card.innerHTML = `
+                <div>
+                    <h3>${item.name}</h3>
+                    <p>${item.desc}</p>
+                    <div class="price">${item.price.toLocaleString()}원</div>
+                </div>
+                <button class="add-btn" onclick="addToOrder(${item.id})">담기</button>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function filterMenu(category, btn) {
+        // Update active button style
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        displayMenu(category);
+    }
+
+    function addToOrder(id) {
+        const item = menuData.find(m => m.id === id);
+        const existing = currentOrder.find(o => o.id === id);
+
+        if (existing) {
+            existing.quantity += 1;
+        } else {
+            currentOrder.push({ ...item, quantity: 1 });
+        }
+        updateOrderList();
+    }
+
+    function updateQuantity(id, delta) {
+        const orderItem = currentOrder.find(o => o.id === id);
+        if (!orderItem) return;
+
+        orderItem.quantity += delta;
+        if (orderItem.quantity <= 0) {
+            currentOrder = currentOrder.filter(o => o.id !== id);
+        }
+        updateOrderList();
+    }
+
+    function updateOrderList() {
+        const container = document.getElementById('order-list-container');
+        const totalPriceElement = document.getElementById('total-price');
+        
+        if (currentOrder.length === 0) {
+            container.innerHTML = '<p>주문 내역이 없습니다.</p>';
+            totalPriceElement.innerText = '총 합계: 0원';
+            return;
+        }
+
+        container.innerHTML = '';
+        let total = 0;
+
+        const list = document.createElement('ul');
+        list.className = 'order-list';
+
+        currentOrder.forEach(item => {
+            const li = document.createElement('li');
+            li.className = 'order-item';
+            li.innerHTML = `
+                <span>${item.name} (${item.price.toLocaleString()}원)</span>
+                <div class="quantity-controls">
+                    <button class="qty-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                    <span>${item.quantity}</span>
+                    <button class="qty-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                </div>
+            `;
+            list.appendChild(li);
+            total += item.price * item.quantity;
+        });
+
+        container.appendChild(list);
+        totalPriceElement.innerText = `총 합계: ${total.toLocaleString()}원`;
+    }
+
+    // Initial render
+    displayMenu();
+</script>
+
+</body>
+</html>

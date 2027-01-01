@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>단진자 시뮬레이션</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+<style>
+:root{
+  --bg:#07080d;--surf:#0d0e15;--card:#11121a;--border:#1c1d2a;--border2:#282936;
+  --text:#dde0f0;--muted:#6f7189;--dim:#1e1f2e;
+  --amber:#f5a623;--cyan:#00d4ff;--lime:#7fff5f;--rose:#ff4d6d;--violet:#9b6dff;
+  --sans:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;
+  --mono:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);overflow:hidden}
+.shell{display:grid;grid-template-columns:248px 1fr;grid-template-rows:52px 1fr;height:100%}
+.topbar{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 16px;background:var(--surf);border-bottom:1px solid var(--border);min-width:0}
+.logo{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);white-space:nowrap}
+.exp-title{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.exp-tag{font-size:10px;padding:3px 9px;border-radius:20px;border:1px solid;letter-spacing:.06em;text-transform:uppercase;font-weight:500;white-space:nowrap}
+.top-right{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap}
+.sidebar{background:var(--surf);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
+.sidebar-label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:14px 16px 6px;font-weight:600}
+.exp-btn{display:flex;align-items:center;gap:10px;padding:9px 16px;cursor:pointer;border:none;background:none;text-align:left;width:100%;transition:background .12s;border-left:2px solid transparent;color:inherit;font-family:inherit}
+.exp-btn:hover{background:var(--dim)}
+.exp-btn.active{background:var(--dim);border-left-color:var(--cyan)}
+.stepn{font-family:var(--mono);font-size:10px;color:var(--cyan);width:20px;flex-shrink:0}
+.exp-info{display:flex;flex-direction:column;gap:1px;min-width:0}
+.exp-name{font-size:12px;font-weight:600}
+.exp-sub{font-size:10px;color:var(--muted)}
+.ctrl-section{padding:12px 16px;border-top:1px solid var(--border)}
+.ctrl-title{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;font-weight:600}
+.ctrl-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;gap:8px}
+.ctrl-label{font-size:11px;flex-shrink:0;width:92px}
+.ctrl-val{font-family:var(--mono);font-size:10px;color:var(--cyan);min-width:48px;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;height:3px;border-radius:2px;background:var(--border2);outline:0;cursor:pointer;flex:1;min-width:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--cyan);cursor:pointer}
+.seg{display:grid;gap:5px;margin-bottom:8px}
+.seg button{background:var(--dim);border:1px solid var(--border2);color:var(--text);font-family:var(--sans);font-size:10.5px;font-weight:600;padding:7px 4px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--amber);color:var(--amber)}
+.hint2{font-size:10px;color:var(--muted);line-height:1.55}
+.fact-box{margin:4px 16px 14px;padding:10px 12px;background:var(--card);border:1px solid var(--border);border-radius:8px}
+.fact-box p{font-size:10.8px;color:var(--muted);line-height:1.65}
+.fact-box strong{color:var(--amber);font-weight:500}
+.stage{position:relative;overflow:hidden;background:var(--bg);min-height:0}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.readout{position:absolute;top:12px;left:14px;font-family:var(--mono);font-size:10px;color:var(--muted);line-height:1.7;pointer-events:none;background:rgba(13,14,21,.85);border:1px solid var(--border);border-radius:8px;padding:8px 11px;max-width:min(320px,54%)}
+.readout b{color:var(--text);font-weight:400}
+.readout .v{display:block;margin-top:4px;padding-top:5px;border-top:1px solid var(--border);font-family:var(--sans);font-size:12px;font-weight:600}
+@media (max-width:760px){
+  html,body{overflow:auto}
+  .shell{grid-template-columns:1fr;grid-template-rows:52px 80vh auto;height:auto;min-height:100%}
+  .stage{grid-row:2}.sidebar{grid-row:3;border-right:0;border-top:1px solid var(--border)}
+  .top-right{display:none}.exp-list{display:grid;grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <span class="logo">◈ 단진자 시뮬레이션</span>
+    <span class="exp-title" id="title"></span>
+    <span class="exp-tag" id="tag"></span>
+    <span class="top-right">단진자 시뮬레이션</span>
+  </header>
+  <aside class="sidebar">
+    <div class="sidebar-label">Lessons</div>
+    <div class="exp-list" id="mods"></div>
+    <div class="ctrl-section" id="ctrls"></div>
+    <div class="fact-box" id="fact"></div>
+  </aside>
+  <main class="stage" id="stage">
+    <canvas id="c"></canvas>
+    <div class="readout" id="readout"></div>
+  </main>
+</div>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),TAU=Math.PI*2,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const cv=$('c'),g=cv.getContext('2d'),stage=$('stage');let W=0,H=0,DPR=1;
+const C={bg:'#07080d',card:'#11121a',border:'#1c1d2a',border2:'#282936',text:'#dde0f0',muted:'#6f7189',amber:'#f5a623',cyan:'#00d4ff',lime:'#7fff5f',rose:'#ff4d6d',violet:'#9b6dff'};
+const MONO='"DM Mono",monospace',SANS='"Space Grotesk",system-ui,sans-serif';
+
+/* ---- tiny canvas helpers (reuse everywhere) ---- */
+function txt(s,x,y,o={}){g.font=`${o.w||400} ${o.s||10}px ${o.f||MONO}`;g.fillStyle=o.c||C.muted;g.textAlign=o.a||'left';g.textBaseline=o.b||'middle';g.fillText(s,x,y)}
+function rr(x,y,w,h,r){r=Math.min(r,Math.abs(w)/2,Math.abs(h)/2);g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function panel(x,y,w,h){rr(x,y,w,h,10);g.fillStyle=C.card;g.fill();g.strokeStyle=C.border;g.lineWidth=1;g.stroke()}
+/* split the stage: SCENE (left) | CHART (right); stacks on mobile */
+function layout(){if(W>=820){const pw=Math.min(430,Math.round(W*0.42));return{L:{x:0,y:0,w:W-pw,h:H},R:{x:W-pw,y:0,w:pw,h:H}}}const ph=Math.round(H*0.44);return{L:{x:0,y:0,w:W,h:H-ph},R:{x:0,y:H-ph,w:W,h:ph}}}
+/* reusable line chart */
+function linChart(P,title,xmax,ymax,series,o={}){
+  panel(P.x,P.y,P.w,P.h);txt(title,P.x+14,P.y+15,{s:9});
+  const ax={x:P.x+46,y:P.y+30,w:P.w-62,h:P.h-66},xmin=o.xmin||0,ymin=o.ymin||0;
+  const X=t=>ax.x+ax.w*(t-xmin)/(xmax-xmin),Y=v=>ax.y+ax.h-ax.h*(v-ymin)/(ymax-ymin);
+  for(let k=0;k<=4;k++){const v=ymin+(ymax-ymin)*k/4,y=Y(v);g.strokeStyle='rgba(40,41,54,.9)';g.beginPath();g.moveTo(ax.x,y);g.lineTo(ax.x+ax.w,y);g.stroke();txt((o.yf?o.yf(v):v.toFixed(1)),ax.x-6,y,{s:9,a:'right'})}
+  for(let k=0;k<=4;k++){const t=xmin+(xmax-xmin)*k/4;txt((o.xf?o.xf(t):t.toFixed(1)),X(t),ax.y+ax.h+11,{s:9,a:'center'})}
+  g.save();g.beginPath();g.rect(ax.x,ax.y-2,ax.w,ax.h+4);g.clip();
+  series.forEach(s=>{g.strokeStyle=s.col;g.lineWidth=s.w||2;g.beginPath();let st=false;s.pts.forEach(([t,v])=>{const x=X(t),y=Y(v);st?g.lineTo(x,y):g.moveTo(x,y);st=true});g.stroke()});
+  g.restore();return{ax,X,Y};
+}
+/* sidebar control builder: sliders + segmented toggles + hints */
+function buildControls(spec){const el=$('ctrls');el.innerHTML='<div class="ctrl-title">Controls</div>';
+  spec.forEach(s=>{
+    if(s.type==='seg'){const d=document.createElement('div');d.className='seg';d.style.gridTemplateColumns=`repeat(${s.cols||s.items.length},1fr)`;
+      s.items.forEach(it=>{const b=document.createElement('button');const sync=()=>{b.textContent=it.text?it.text():it.label;if(it.pressed)b.setAttribute('aria-pressed',String(it.pressed()))};sync();b._s=sync;b.onclick=()=>{it.click();d.querySelectorAll('button').forEach(x=>x._s())};d.appendChild(b)});el.appendChild(d);return}
+    if(s.type==='hint'){const p=document.createElement('p');p.className='hint2';p.innerHTML=s.html;el.appendChild(p);return}
+    const row=document.createElement('div');row.className='ctrl-row';const id='s_'+s.key;
+    row.innerHTML=`<label class="ctrl-label" for="${id}">${s.label}</label><input type="range" id="${id}" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.get()}"><span class="ctrl-val" id="${id}_v">${s.fmt(s.get())}</span>`;el.appendChild(row);
+    row.querySelector('input').addEventListener('input',e=>{s.set(parseFloat(e.target.value));$(id+'_v').textContent=s.fmt(s.get())});
+  });
+}
+
+/* ============================================================
+   LESSON 1: 단진자 시뮬레이션
+   ============================================================ */
+const pendulumLesson={id:'pendulum',name:'단진자 시뮬레이션',sub:'단진자의 동작을 시뮬레이션합니다',tag:'단진자',tagCol:C.cyan,
+  fact:'단진자의 동작을 시뮬레이션합니다. 길이 L, 중력 g, 초기각도 θ를 조절하여 시뮬레이션을 진행할 수 있습니다.',
+  hint:'',
+  st:{L:1,g:9.81,theta:Math.PI/4},damping:0.05,
+  controls(){return[
+    {key:'L',label:'길이 L',min:0.5,max:2,step:0.1,get:()=>this.st.L,set:v=>this.st.L=v,fmt:v=>v.toFixed(2)},
+    {key:'g',label:'중력 g',min:5,max:20,step:1,get:()=>this.st.g,set:v=>this.st.g=v,fmt:v=>v.toFixed(2)},
+    {key:'theta',label:'초기각도 θ',min:0,max:Math.PI/2,step:0.01,get:()=>this.st.theta,set:v=>this.st.theta=v,fmt:v=>(v*180/TAU).toFixed(2)+'°'},
+    {type:'hint',html:'단진자의 동작을 시뮬레이션합니다. 길이 L, 중력 g, 초기각도 θ를 조절하여 시뮬레이션을 진행할 수 있습니다.'}]},
+  start(){this.x=this.st.theta;this.v=0;this.t=0;this.hist=[]},
+  tick(dt){ // integrate the ODE for real (semi-implicit Euler)
+    const steps=4,h=dt/steps;
+    for(let i=0;i<steps;i++){this.t+=h;const a=-this.st.g/this.st.L*Math.sin(this.x)-this.damping*this.v;this.v+=a*h;this.x+=this.v*h;}
+    this.hist.push([this.t,this.x]);if(this.hist.length>600)this.hist.shift();},
+  draw(){const {L,R}=layout();
+    // SCENE: pivot, rod, and pendulum
+    const cx=L.x+L.w*0.5,cy=L.y+L.h*0.4,amp=Math.min(L.w,L.h)*0.16;
+    const x=cx+this.st.L*Math.sin(this.x);
+    g.strokeStyle=C.border2;g.lineWidth=2;g.beginPath();g.moveTo(cx,cy);
+    for(let i=0;i<=24;i++){const t=i/24;g.lineTo(cx+this.st.L*Math.sin(t),cy+(i%2?10:-10)*(i>0&&i<24?1:0))}
+    g.lineTo(x,cy);g.stroke();
+    g.fillStyle=C.cyan;rr(x,cy-16,32,32,6);g.fill();
+    txt('θ = '+this.x.toFixed(2)+'°',cx,cy+L.h*0.2,{s:12,a:'center',c:C.text,f:SANS,w:600});
+    // CHART: angle over time
+    const P={x:R.x+14,y:R.y+14,w:R.w-28,h:R.h-28},tmax=this.t,tmin=Math.max(0,this.t-18);
+    linChart(P,'ANGLE θ(t)',tmax||1,Math.PI/2,[{pts:this.hist,col:C.cyan,w:2}],{xmin:tmin,ymin:0,ymax:Math.PI/2,xf:t=>t.toFixed(0),yf:v=>(v*180/TAU).toFixed(2)});
+  },
+  readout(){return[['길이 L',this.st.L.toFixed(2)],['중력 g',this.st.g.toFixed(2)],['초기각도 θ',this.st.theta.toFixed(2)+'°'],
+    ['현재 각도 θ',this.x.toFixed(2)+'°'],['감쇠',this.damping.toFixed(2)]]}
+};
+
+/* ===== shell wiring (identical across all pages) ===== */
+const MODS=[pendulumLesson];let cur=null;   /* <-- add more lesson objects here */
+MODS.forEach((m,i)=>{const b=document.createElement('button');b.className='exp-btn';b.dataset.k=m.id;b.innerHTML=`<span class="stepn">${String(i+1).padStart(2,'0')}</span><div class="exp-info"><span class="exp-name">${m.name}</span><span class="exp-sub">${m.sub}</span></div>`;b.onclick=()=>select(m.id);$('mods').appendChild(b)});
+function select(id){cur=MODS.find(m=>m.id===id);document.querySelectorAll('.exp-btn').forEach(b=>b.classList.toggle('active',b.dataset.k===id));
+  $('title').textContent=cur.name;const t=$('tag');t.textContent=cur.tag;t.style.color=cur.tagCol;t.style.borderColor=cur.tagCol;
+  $('fact').innerHTML=`<p>${cur.fact}</p>`;cur.start&&cur.start();buildControls(cur.controls());}
+function resize(){const r=stage.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);g.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',resize);
+let last=performance.now(),rt=0;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(0.05,(now-last)/1000);last=now;cur.tick&&cur.tick(dt);
+  g.fillStyle=C.bg;g.fillRect(0,0,W,H);cur.draw();
+  rt+=dt;if(rt>0.12){rt=0;const r=cur.readout(),v=r[r.length-1];$('readout').innerHTML=r.slice(0,-1).map(([k,val])=>`${k} <b>${val}</b>`).join('<br>')+`<span class="v" style="color:${v[1]}">${v[0]}</span>`}}
+resize();select(MODS[0].id);requestAnimationFrame(frame);
+/* expose for headless verification */
+window.__viz={MODS,get cur(){return cur},select};
+})();
+</script>
+</body>
+</html>

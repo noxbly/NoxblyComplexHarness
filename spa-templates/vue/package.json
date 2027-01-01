@@ -1,0 +1,8 @@
+{
+  "name": "viz-spa-vue",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "vite build" },
+  "dependencies": { "vue": "3.5.48" },
+  "devDependencies": { "@vitejs/plugin-vue": "6.1.2", "vite": "8.4.6", "vite-plugin-singlefile": "2.3.4" }
+}

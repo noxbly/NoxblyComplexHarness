@@ -1,0 +1,36 @@
+아래 요청으로 만들 Java 프로그램 {cls}.java(public class {cls}, main 메서드가 결과를 System.out 으로 출력)를 검사하는 JUnit 5 테스트 클래스 {cls}Test 를 작성해.
+
+[요청]
+{task}
+
+[규칙]
+- 파일 하나: {cls}Test.java. package 선언 금지.
+- {cls} 의 main 만 써. {cls} 에 다른 메서드가 있다고 가정하지 마.
+- 아래 run() 으로 출력 문자열을 얻어서 검사해 (그대로 써).
+- 요청에서 확실히 계산할 수 있는 결과만 검사해: 꼭 나와야 하는 숫자·값이 출력에 있는지, 나오면 안 되는 값이 없는지, 요청에 적힌 줄 수·개수 같은 형식. 공백·구분자·안내 문구는 엄격하게 비교하지 마.
+- 숫자는 정규식 단어 경계(\\b)로 찾아 (예: 7 을 찾다가 17 에 걸리지 않게).
+- 테스트 메서드 2~5개. assert 메시지는 한국어로, 무엇이 틀렸는지 알 수 있게.
+- 기대값은 직접 계산해서 맞는지 다시 확인해. 확실하지 않은 값은 검사하지 마.
+- 코드만 ```java 블록 하나로 답해.
+
+[뼈대]
+```java
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
+import java.io.*;
+
+class {cls}Test {
+    private String run() throws Exception {
+        PrintStream old = System.out;
+        ByteArrayOutputStream buf = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(buf, true, "UTF-8"));
+        try { {cls}.main(new String[0]); } finally { System.setOut(old); }
+        return buf.toString("UTF-8");
+    }
+
+    @Test void 예시() throws Exception {
+        String out = run();
+        assertTrue(out.matches("(?s).*\\b42\\b.*"), "42 가 출력에 없음");
+    }
+}
+```

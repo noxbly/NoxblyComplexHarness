@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대출 이자 계산기</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --error-color: #ef4444;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 16px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            text-align: center;
+            color: var(--primary-color);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            margin-bottom: 32px;
+            border: 1px solid var(--border-color);
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        input {
+            height: 44px;
+            padding: 0 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--primary-color);
+            ring: 2px solid var(--primary-color);
+        }
+
+        button {
+            height: 48px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #1d4ed8;
+        }
+
+        .results-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .result-item {
+            padding: 16px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .result-item span {
+            display: block;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 32px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 16px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: right;
+        }
+
+        th {
+            background-color: #f8fafc;
+            font-weight: 600;
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-weight: 500;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>대출 이자 계산기</h1>
+        
+        <div class="card">
+            <div class="input-grid">
+                <div class="input-group">
+                    <label for="loanAmount">대출 금액 (원)</label>
+                    <input type="number" id="loanAmount" placeholder="예: 10000000">
+                    <div id="amountError" class="error-message">금액을 올바르게 입력해주세요.</div>
+                </div>
+                <div class="input-group">
+                    <label for="interestRate">연 이자율 (%)</label>
+                    <input type="number" id="interestRate" step="0.1" placeholder="예: 3.5">
+                    <div id="rateError" class="error-message">이자율을 올바르게 입력해주세요.</div>
+                </div>
+                <div class="input-group">
+                    <label for="loanTerm">기간 (개월)</label>
+                    <input type="number" id="loanTerm" placeholder="예: 12">
+                    <div id="termError" class="error-message">기간을 올바르게 입력해주세요.</div>
+                </div>
+            </div>
+            <button id="calculateBtn">계산하기</button>
+        </div>
+
+        <div id="resultSection" class="card hidden">
+            <h2>계산 결과</h2>
+            <div class="results-container">
+                <div class="result-item">
+                    월 상환액
+                    <span id="monthlyPayment">0원</span>
+                </div>
+                <div class="result-item">
+                    총 이자
+                    <span id="totalInterest">0원</span>
+                </div>
+                <div class="result-item">
+                    총 상환액
+                    <span id="totalPayment">0원</span>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h3>상환 계획표 (최초 12개월)</h3>
+                <table id="repaymentTable">
+                    <thead>
+                        <tr>
+                            <th>회차</th>
+                            <th>원금</th>
+                            <th>이자</th>
+                            <th>잔액</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const calculateBtn = document.getElementById('calculateBtn');
+        const resultSection = document.getElementById('resultSection');
+
+        const formatNumber = (num) => {
+            return new Intl.NumberFormat('ko-KR').format(Math.round(num));
+        };
+
+        calculateBtn.addEventListener('click', () => {
+            // Get inputs
+            const amount = parseFloat(document.getElementById('loanAmount').value);
+            const rate = parseFloat(document.getElementById('interestRate').value);
+            const term = parseInt(document.getElementById('loanTerm').value);
+
+            // Reset errors
+            document.getElementById('amountError').style.display = 'none';
+            document.getElementById('rateError').style.display = 'none';
+            document.getElementById('termError').style.display = 'none';
+
+            // Validation
+            let isValid = true;
+            if (isNaN(amount) || amount <= 0) {
+                document.getElementById('amountError').style.display = 'block';
+                isValid = false;
+            }
+            if (isNaN(rate) || rate < 0) {
+                document.getElementById('rateError').style.display = 'block';
+                isValid = false;
+            }
+            if (isNaN(term) || term <= 0) {
+                document.getElementById('termError').style.display = 'block';
+                isValid = false;
+            }
+
+            if (!isValid) {
+                resultSection.classList.add('hidden');
+                return;
+            }
+
+            // Calculation (Principal and Interest Equal Installment)
+            // Formula: P * [i(1+i)^n] / [(1+i)^n - 1]
+            // i = monthly interest rate, n = number of months
+            
+            const monthlyRate = (rate / 100) / 12;
+            let monthlyPayment = 0;
+
+            if (rate === 0) {
+                monthlyPayment = amount / term;
+            } else {
+                monthlyPayment = amount * (monthlyRate * Math.pow(1 + monthlyRate, term)) / (Math.pow(1 + monthlyRate, term) - 1);
+            }
+
+            const totalPayment = monthlyPayment * term;
+            const totalInterest = totalPayment - amount;
+
+            // Update UI
+            document.getElementById('monthlyPayment').textContent = `${formatNumber(monthlyPayment)}원`;
+            document.getElementById('totalInterest').textContent = `${formatNumber(totalInterest)}원`;
+            document.getElementById('totalPayment').textContent = `${formatNumber(totalPayment)}원`;
+
+            // Table Generation
+            const tableBody = document.getElementById('tableBody');
+            tableBody.innerHTML = '';
+            
+            let remainingBalance = amount;
+            const maxDisplayMonths = Math.min(term, 12);
+
+            for (let i = 1; i <= maxDisplayMonths; i++) {
+                let interestPayment = 0;
+                let principalPayment = 0;
+
+                if (rate === 0) {
+                    principalPayment = monthlyPayment;
+                    interestPayment = 0;
+                } else {
+                    interestPayment = remainingBalance * monthlyRate;
+                    principalPayment = monthlyPayment - interestPayment;
+                }
+
+                remainingBalance -= principalPayment;
+                if (remainingBalance < 0) remainingBalance = 0;
+
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${i}회</td>
+                    <td>${formatNumber(principalPayment)}원</td>
+                    <td>${formatNumber(interestPayment)}원</td>
+                    <td>${formatNumber(remainingBalance)}원</td>
+                `;
+                tableBody.appendChild(row);
+            }
+
+            resultSection.classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{
+  "generatedAt": "2027-01-01T15:42:17.440Z",
+  "notes": [
+    {
+      "id": 21,
+      "version": "1.3.3",
+      "category": "SECURITY",
+      "releasedAt": "2027-01-01",
+      "ko": {
+        "title": "보안: 외부 클라우드 모델 사용 차단",
+        "content": "- 질문과 소스 코드가 회사 밖으로 나가는 Ollama 클라우드 모델은 고르거나 받을 수 없게 막음\n- 모델과 데이터는 모두 이 PC(또는 회사 서버) 안에서만 처리됨"
+      },
+      "en": {
+        "title": "Security: cloud models blocked",
+        "content": "- Ollama cloud models, which would send questions and source code outside the company, can no longer be selected or downloaded\n- Models and data are processed only on this PC (or company server)"
+      }
+    },
+    {
+      "id": 20,
+      "version": "1.3.2",
+      "category": "FIX",
+      "releasedAt": "2027-01-01",
+      "ko": {
+        "title": "버그 수정: 모델 받기, 빈 답, 번역, 작업 겹침",
+        "content": "- 이름에 점이 든 모델(qwen2.5-coder:3b 등)을 화면에서 받지 못하던 문제 수정\n- 최신 모델이 생각만 하다 답을 비우던 문제 수정(생각 모드 끔)\n- 디자인: 짧은 한국어 설명의 번역이 버려져 엉뚱한 그림이 나오던 문제 수정\n- 코드 어시스턴트 질문과 이미지 작업이 동시에 돌며 느려지던 문제 수정 — 이제 서로 끝나기를 기다림\n- 마이그레이션 컨테이너 빌드에서 의존성이 빠져 실패하던 문제 수정\n- 로그인 오류 문구 수정"
+      },
+      "en": {
+        "title": "Fixes: model download, empty answers, translation, overlapping jobs",
+        "content": "- Fixed downloading models whose names contain a dot (e.g. qwen2.5-coder:3b)\n- Fixed newer models returning empty answers after thinking (thinking mode is now off)\n- Design: fixed short Korean descriptions losing their translation and producing unrelated images\n- Fixed slow answers when a Code Assistant question and an image job ran at the same time — they now wait for each other\n- Fixed migration container builds failing because of missing dependencies\n- Corrected login error messages"
+      }
+    },
+    {
+      "id": 19,
+      "version": "1.3.1",
+      "category": "IMPROVE",
+      "releasedAt": "2027-01-01",
+      "ko": {
+        "title": "사용성 개선: 언어 선택, 세션 자동 연장, 디자인 속도",
+        "content": "- 상단 바 언어 선택을 🌐 드롭다운 하나로 정리\n- 세션이 끝나면 오류 대신 로그인 화면으로 이동하고, 다시 로그인하면 보던 화면으로 돌아감\n- 화면을 쓰는 동안에는 세션이 자동으로 연장됨(켜 두기만 한 화면은 8시간 뒤 종료, 7일마다 다시 로그인)\n- 디자인: 시안 여러 장을 한 번에 그려 더 빨라짐, Mac에서는 Mac 기준 예상 시간 표시\n- 디자인: PC 메모리가 넉넉하면 더 정확한 번역 모델(qwen3.5:9b)을 자동으로 사용\n- 프롬프트: 짧은 지시에도 내용이 빈약하지 않도록 보강하고, 작은 모델이 같은 작업을 오래 반복하지 않게 함\n- 소개 문구를 '온프레미스 복합 하네스 — 자동 검증형 AI 코드 생성·마이그레이션·디자인 도구'로 변경"
+      },
+      "en": {
+        "title": "Usability: language menu, session extension, faster design",
+        "content": "- The top bar language buttons are now a single 🌐 drop-down\n- When a session ends you are taken to the login screen instead of an error, and return to where you were after logging in\n- Sessions are extended automatically while you use the screen (idle screens end after 8 hours; log in again every 7 days)\n- Design: several drafts are drawn in one go for faster results, and time estimates reflect Mac hardware on a Mac\n- Design: a more accurate translation model (qwen3.5:9b) is used automatically when the PC has enough memory\n- Prompt: short instructions now produce fuller content, and small models no longer repeat the same attempt for long\n- New tagline: 'On-premises all-in-one AI harness — self-verifying AI code generation, migration and design'"
+      }
+    },
+    {
+      "id": 18,
+      "version": "1.3.0",
+      "category": "FEATURE",
+      "releasedAt": "2027-01-01",
+      "ko": {
+        "title": "코드 어시스턴트: 기존 프로젝트에 묻고 고치는 메뉴 추가",
+        "content": "- 작업 › 코드 어시스턴트 메뉴 추가(전체 관리자) — 프로젝트 압축 파일(zip·tar·tar.gz)을 올리거나 마이그레이션 결과를 가져와 사용\n- 파일 트리, 이름 거르기, 내용 검색, 줄 보기, 프로젝트 요약 카드\n- 묻기: 질문하면 관련 파일을 골라 읽고 답하며, 근거 파일·줄로 바로 이동. 인용한 코드가 실제와 맞는지 확인해 표시\n- 고치기: 파일과 요청을 주면 복사본에서 고친 뒤 빌드로 확인(Maven·Gradle·Node), 실패하면 오류를 넘겨 다시 고침. 원본은 그대로\n- 고친 결과는 파일별 변경 보기, .patch 받기, 프로젝트에 반영, GitHub 새 브랜치로 내보내기(저장소 안 하위 폴더 지원)\n- 기본 모델이 고치지 못하면 보조 모델(gemma4:12b)로 한 번 더 시도(설치돼 있고 메모리가 충분할 때)\n- 🤖 자동 모델 선택: 질문 종류별 성적을 보고 잘 맞히면서 빠른 모델을 고름\n- 답마다 👍·👎와 정정 메모를 남기면 다음 답부터 반영되고, 코드 낱말 사전도 자동으로 쌓임\n- 다른 PC에서 나눈 내 대화도 프로젝트별로 볼 수 있음(보기 전용)"
+      },
+      "en": {
+        "title": "Code Assistant: ask about and fix existing projects",
+        "content": "- Added Work › Code Assistant (full administrators) — upload a project archive (zip, tar, tar.gz) or import a migration result\n- File tree, name filter, content search, line view and a project summary card\n- Ask: questions are answered from the relevant files, with links to the cited file and line; quoted code is checked against the source\n- Fix: changes are made on a copy and verified by a build (Maven, Gradle, Node); on failure the errors are fed back for another attempt; the original stays untouched\n- Review changes per file, download a .patch, apply to the project, or export to a new GitHub branch (subfolders supported)\n- If the default model cannot fix it, a helper model (gemma4:12b) tries once more (when installed and memory allows)\n- 🤖 Automatic model choice picks a fast model that answers well for each type of question\n- 👍/👎 and correction notes are used in later answers, and a code term glossary builds up automatically\n- View your conversations from other PCs per project (read-only)"
+      }
+    },
+    {
+      "id": 17,
+      "version": "1.2.1",
+      "category": "SECURITY",
+      "releasedAt": "2026-12-28",
+      "ko": {
+        "title": "보안: 메뉴와 작업 기록의 보기 권한 정리",
+        "content": "- 마이그레이션 메뉴는 전체 관리자만 보고 쓸 수 있음(주소로 직접 들어와도 막음)\n- 프롬프트 실행 기록은 자기가 실행한 것만 보임(목록·상세·결과 받기·이어서 수정·GitHub 내보내기 모두)\n- 디자인 갤러리는 만든 관리자별로 나뉘어 보임"
+      },
+      "en": {
+        "title": "Security: access rules for menus and work history",
+        "content": "- The Migration menu is available to full administrators only (direct URLs are blocked too)\n- Prompt run history shows only your own runs (list, details, downloads, continue editing and GitHub export)\n- The Design gallery is separated per administrator"
+      }
+    },
+    {
+      "id": 16,
+      "version": "1.2.0",
+      "category": "FEATURE",
+      "releasedAt": "2026-12-28",
+      "ko": {
+        "title": "디자인: 이미지 만들기·수정·지우기·키우기 메뉴 추가",
+        "content": "- 작업 › 디자인 메뉴 추가 — 설명을 입력하면 빠른 시안(SD-Turbo) 여러 장을 먼저 보여 주고, 고른 것을 고품질(Z-Image Turbo)로 다시 그림\n- 한국어 설명은 영어 프롬프트로 다듬어 보여 주며, 그리기 전에 직접 고칠 수 있음\n- 참고 이미지(파일·끌어다 놓기·붙여넣기)의 구도와 색을 살려 그리기, 디자인 프리셋을 화풍으로 적용\n- 이어서 수정: 새 지시로 전체 다시 그리기(바꾸는 정도 조금·보통·많이), 붓으로 칠한 곳만 다시 그리기, 칠한 곳 지우기(사진 속 사람·글자·물건)\n- 올린 사진도 바로 수정하거나 지울 수 있음\n- 2배·4배 키우기(업스케일)\n- 만든 그림을 프롬프트의 '결과에 넣을 이미지'로 바로 보내기\n- 이미지가 완성되면 알림(Discord·Slack·웹훅·이메일), 채널마다 받을 알림을 고를 수 있음\n- 영어 프롬프트 칸에 영어가 아닌 글이 있으면 경고"
+      },
+      "en": {
+        "title": "Design: new menu to create, edit, erase and upscale images",
+        "content": "- Added Work › Design — describe an image to get several quick drafts (SD-Turbo), then redraw the one you pick in high quality (Z-Image Turbo)\n- Korean descriptions are refined into an English prompt you can edit before drawing\n- Draw from a reference image (file, drag and drop or paste) keeping its layout and colors, and apply design presets as a style\n- Continue editing: redraw the whole image with a new instruction (small, medium or large change), redraw only the painted area, or erase the painted area (people, text or objects)\n- Uploaded photos can be edited or erased directly\n- 2x and 4x upscaling\n- Send an image straight to 'Images to include in the result' on the Prompt screen\n- Completion notifications for images (Discord, Slack, webhook, email), selectable per channel\n- Warning when the English prompt field contains non-English text"
+      }
+    },
+    {
+      "id": 15,
+      "version": "1.1.0",
+      "category": "FEATURE",
+      "releasedAt": "2026-12-28",
+      "ko": {
+        "title": "프롬프트: 디자인 프리셋·결과용 이미지 추가, 완성도와 생성 속도 개선",
+        "content": "- 디자인 프리셋 6종(유리·미니멀·빈티지·다크·파스텔·비즈니스) 추가 — 고르면 색·글꼴·효과가 정해진 채로 만들며, 이어서 수정에서도 프리셋만 골라 디자인을 바꿀 수 있음\n- '결과에 넣을 이미지' 추가 — 배경 사진·로고를 올리면 결과 페이지에 그대로 들어감(PNG·JPG·WEBP, 한 장 5MB·최대 5장), 다운로드·GitHub 내보내기에도 포함\n- 명세 정리에 '디자인'·'내용' 항목 추가 — 분위기·배경·효과와 분류·항목·예시 내용까지 정리, 짧은 지시를 입력하면 명세 정리를 권함\n- 이어서 수정에 '전체 분위기 바꾸기' 추가 — 페이지의 목적과 기능은 지키고 디자인·내용을 요청에 맞게 새로 씀\n- 참고 디자인 개선 — 사이트 주소 칸에 이미지 주소를 넣으면 이미지로 분석, 배경 종류·효과·글자 모양·내용 구조까지 추출, 뽑힌 값이 거의 없으면 반영 전에 알림, 작업 지시와 부딪치면 작업 지시를 우선\n- 디자인 지시가 없을 때 기본 모양(한글 글꼴·여백·가운데 정렬·카드 배치) 적용, 짧은 지시는 그럴듯한 예시 내용을 채워 만듦\n- 검증 강화 — 요청 주제와 관계없는 페이지는 실패로 처리, 사진·반투명 배경 위 글자 대비를 실제 화면으로 확인, 명세에 적은 세부(구분선·정렬·효과 등) 반영 여부 표시, 내용이 빈약하면 품질 점수에 경고\n- 생성 속도 개선 — 없는 이미지·DOCTYPE 같은 단순 오류는 모델 없이 자동으로 고침, 같은 실패가 되풀이되면 다른 답을 시도한 뒤 다음 모델로, 작은 모델은 시도 횟수·응답 시간·응답 길이를 제한, 응답 뒤 불필요한 요약 단계 제거\n- 진행 단계 표시 개선 — 실패한 시도에 실패 이유 표시, 자동 수정·반복 감지·모델 전환 단계 표시\n- 고침 — 첫 응답이 비었을 때 작업 지시가 빠져 요청과 다른 페이지가 만들어지던 문제, 실행 상세 화면이 좁은 화면에서 가로로 넘치던 문제"
+      },
+      "en": {
+        "title": "Prompt: design presets and result images, better quality and faster generation",
+        "content": "- Added 6 design presets (Glass, Minimal, Vintage, Dark, Pastel, Business) — builds with set colors, fonts and effects; in Continue editing you can change the design by picking a preset only\n- Added 'Images to include in the result' — upload a background photo or logo and it is used in the page as is (PNG/JPG/WEBP, up to 5 images of 5MB), also included in downloads and GitHub export\n- The spec step now covers design and content — mood, background, effects, plus categories, items and sample content; short instructions suggest turning the spec step on\n- Added 'Change the whole look' to Continue editing — keeps the page purpose and features, rewrites design and content to match the request\n- Better design references — an image address in the site field is analyzed as an image; background type, effects, text style and content structure are extracted; you are warned before applying when almost nothing was extracted; the instruction wins when it conflicts with the reference\n- Without design instructions, a default look is applied (Korean-friendly fonts, spacing, centered layout, card grid); short instructions get plausible sample content\n- Stronger checks — pages unrelated to the request fail; text contrast on photo or translucent backgrounds is measured from the real screen; spec details (dividers, alignment, effects) are checked; thin content lowers the quality score\n- Faster generation — simple errors (missing images, DOCTYPE, etc.) are fixed without the model; repeated identical failures try a different answer, then move to the next model; small models get limits on attempts, response time and length; the unnecessary summary step after each response was removed\n- Clearer progress — failed attempts show the reason; auto-fix, repeat detection and model switches are shown as steps\n- Fixed: a page unrelated to the request could be generated when the first response was empty (the instruction was dropped); the run detail page overflowed on narrow screens"
+      }
+    },
+    {
+      "id": 14,
+      "version": "1.0.1",
+      "category": "FEATURE",
+      "releasedAt": "2026-12-26",
+      "ko": {
+        "title": "JAVA 지원",
+        "content": "- 간단한 알고리즘을 JAVA로 구현 가능"
+      },
+      "en": null
+    }
+  ]
+}

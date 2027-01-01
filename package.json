@@ -1,0 +1,16 @@
+{
+  "name": "noxbly-complex-harness",
+  "version": "1.4.0",
+  "description": "",
+  "main": "verify.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "NOXBLY R&D",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "^1.66.1"
+  }
+}
