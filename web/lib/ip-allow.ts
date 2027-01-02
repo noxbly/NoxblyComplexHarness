@@ -9,10 +9,10 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { VIZ_ROOT } from './config';
+import { DATA_DIR } from './config';
 import { normalizeIp } from './ipgate-edge';
 
-const FILE = path.join(VIZ_ROOT, '.viz-ip-allow.json');
+const FILE = path.join(DATA_DIR, '.viz-ip-allow.json');
 const MAX_ENTRIES = 500;
 
 export interface AllowEntry { cidr: string; note: string; addedBy: string; addedAt: string }

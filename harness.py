@@ -77,7 +77,9 @@ CODER_LADDER = [
 WEB_FIRST_MODEL = "ollama/gemma4:12b"
 
 # 웹 환경설정(실행 환경 탭)에서 바꾼 기본 순서 — 이 PC 전용 파일(git 제외). 있으면 위 목록 대신 씀 (2026-12-25)
-HARNESS_CONFIG = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".viz-harness.json")
+# 데이터 폴더(설정·tools/) — 설치 파일은 VIZ_DATA_DIR 로 프로그램 폴더와 분리, 없으면 이 파일이 있는 폴더 (웹 lib/config.ts DATA_DIR 과 같음)
+DATA_DIR = os.environ.get("VIZ_DATA_DIR") or os.path.dirname(os.path.abspath(__file__))
+HARNESS_CONFIG = os.path.join(DATA_DIR, ".viz-harness.json")
 
 _CLOUD_TAG = re.compile(r":([^:/]*-)?cloud$", re.I)
 
@@ -260,6 +262,14 @@ def find_aider():
         pass
     return next((c for c in cands if os.path.isfile(c)), None)
 
+def aider_argv(aider):
+    """aider 실행 명령 앞부분. HARNESS_AIDER 가 python 실행 파일이면 ``python -m aider`` 로 부름 —
+    설치 파일에 넣은 Python 의 Scripts/aider.exe 는 빌드한 곳의 경로가 박혀 있어 설치 폴더로 옮기면 못 쓰기 때문"""
+    name = os.path.basename(aider or "").lower()
+    if name in ("python", "python.exe", "python3", "python3.exe"):
+        return [aider, "-m", "aider"]
+    return [aider]
+
 def tail(s, n):
     return s[-n:] if s else ""
 
@@ -415,7 +425,7 @@ def run_aider(model, target, message, dry=False, hot=False):
                       "(설치 위치가 특이하면 HARNESS_AIDER 환경변수에 전체 경로 지정)", fatal=True)
         raise SystemExit(2)
     extra = [x for f in extra_files() for x in ("--file", f)]
-    cmd = [aider, "--model", model, "--message-file", msg_path,
+    cmd = [*aider_argv(aider), "--model", model, "--message-file", msg_path,
            "--file", target, *extra, "--yes-always",
            "--no-auto-commits", "--no-show-model-warnings",
            "--no-suggest-shell-commands",      # --yes-always 로 셸 명령이 자동 실행되지 않게
@@ -1053,7 +1063,7 @@ JUNIT_VERSION = "1.11.4"
 JUNIT_ARTIFACT = "junit-platform-console-standalone"
 JUNIT_JAR_NAME = f"{JUNIT_ARTIFACT}-{JUNIT_VERSION}.jar"
 JUNIT_URL = f"https://repo1.maven.org/maven2/org/junit/platform/{JUNIT_ARTIFACT}/{JUNIT_VERSION}/{JUNIT_JAR_NAME}"
-TOOLS_DIR = os.path.join(HERE, "tools")
+TOOLS_DIR = os.path.join(DATA_DIR, "tools")
 JUNIT_RUN_TIMEOUT = int(os.environ.get("HARNESS_JUNIT_TIMEOUT", 60))
 
 def find_junit():

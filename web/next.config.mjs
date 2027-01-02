@@ -5,6 +5,8 @@ const nextConfig = {
   distDir: process.env.NEXT_DIST_DIR || '.next',
   reactStrictMode: true,
   poweredByHeader: false,
+  // 설치 파일 빌드(packaging/build-win.js)만 NCH_STANDALONE=1 — 필요한 파일만 모은 .next/standalone/server.js 를 만듦
+  ...(process.env.NCH_STANDALONE === '1' ? { output: 'standalone' } : {}),
 };
 
 export default nextConfig;

@@ -50,6 +50,10 @@ Browser ──▶ web/ (Next.js, port 9999) ──▶ harness.py · migrate-*.py
 
 ## Install and run
 
+**Windows installer**: download `NCH-Setup-<version>-x64.exe` from [Releases](https://github.com/noxbly/NoxblyComplexHarness/releases) and run it (no admin rights needed). Node, Python, aider and the verification browser are bundled, so you only need to install [Ollama](https://ollama.com/download). The installer is not code-signed yet; if SmartScreen warns you, choose **More info → Run anyway**. How it is built: [packaging/README.md](packaging/README.md).
+
+To run from source:
+
 ```bash
 git clone https://github.com/noxbly/NoxblyComplexHarness.git nch && cd nch
 npm i && npx playwright install chromium     # browser for verification (first time only)

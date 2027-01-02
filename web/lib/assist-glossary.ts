@@ -6,12 +6,12 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { VIZ_ROOT } from './config';
+import { DATA_DIR } from './config';
 
 export interface GlossEntry { ko: string; en: string; by: string; at: string; support?: number }
 interface GlossFile { approved: GlossEntry[]; rejected: { ko: string; en: string; by: string; at: string }[] }
 
-export const GLOSSARY_FILE = () => process.env.HARNESS_ASSIST_GLOSSARY || path.join(VIZ_ROOT, '.viz-assist-glossary.json');
+export const GLOSSARY_FILE = () => process.env.HARNESS_ASSIST_GLOSSARY || path.join(DATA_DIR, '.viz-assist-glossary.json');
 let cache: { at: number; map: Record<string, string[]>; data: GlossFile } | null = null;
 
 export function loadGlossary(): GlossFile {

@@ -5,10 +5,10 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { VIZ_ROOT } from './config';
+import { DATA_DIR } from './config';
 import { LADDER_NAME_RE } from './model-catalog';
 
-export const HARNESS_CONFIG_FILE = path.join(VIZ_ROOT, '.viz-harness.json');
+export const HARNESS_CONFIG_FILE = path.join(DATA_DIR, '.viz-harness.json');
 
 /** java 실행 격리 방식 (12-26) — harness.py 의 JAVA_SANDBOX_MODES 와 같음 */
 export type JavaSandboxMode = 'auto' | 'container' | 'securitymanager' | 'unsafe';
@@ -89,7 +89,7 @@ export function writeMigrateBuild(mode: MigrateBuildMode | null, by: string): vo
   saveConfig({ migrateBuild: mode === 'auto' ? null : mode }, by);
 }
 
-/** 12-28 디자인 메뉴: 이미지 생성 엔진(stable-diffusion.cpp)·모델 폴더(이 PC) — null 이면 기본(VIZ_ROOT/tools/sd) */
+/** 12-28 디자인 메뉴: 이미지 생성 엔진(stable-diffusion.cpp)·모델 폴더(이 PC) — null 이면 기본(데이터 폴더/tools/sd) */
 export function writeImageGenDir(dir: string | null, by: string): void {
   saveConfig({ imageGenDir: dir }, by);
 }

@@ -8,6 +8,7 @@ import { ASSIST_DIR, assist, imageBusy } from '@/lib/assist';
 import { GLOSSARY_FILE } from '@/lib/assist-glossary';
 import { harnessDefaults } from '@/lib/env';
 import { runs } from '@/lib/runs';
+import { VIZ_ROOT } from '@/lib/config';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -45,7 +46,7 @@ export async function POST(req: NextRequest, { params }: { params: { id: string 
   if (fs.existsSync(out(id))) fs.copyFileSync(out(id), prev(id));
   const tmp = out(id) + '.tmp';
   // 저장소의 regress/assist-eval.js (web 의 한 단계 위) — 격리 서버(VIZ_ROOT 를 바꾼 경우)에서도 같은 스크립트를 씀
-  const script = path.resolve(process.cwd(), '..', 'regress', 'assist-eval.js');
+  const script = path.join(VIZ_ROOT, 'regress', 'assist-eval.js');
   const child = spawn(process.execPath, [script, '--real', '--project', path.join(ASSIST_DIR, id), '--model', model, '--json', tmp], {
     cwd: path.dirname(script), windowsHide: true, env: { ...process.env, HARNESS_ASSIST_GLOSSARY: GLOSSARY_FILE() },
   });

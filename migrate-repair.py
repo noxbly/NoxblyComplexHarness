@@ -434,7 +434,7 @@ def run_aider(model, src, file, message, calls, n, timeout, reads=()):
         f.write(message)
     log_path = os.path.join(calls, f"aider-{n}.log")
     lines = len(read_text(os.path.join(src, file))[0].splitlines())
-    cmd = [aider, "--model", model, "--message-file", msg_path, "--file", file, "--yes-always",
+    cmd = [*H().aider_argv(aider), "--model", model, "--message-file", msg_path, "--file", file, "--yes-always",
            "--no-auto-commits", "--no-show-model-warnings", "--no-suggest-shell-commands", "--no-check-update",
            "--no-pretty", "--no-stream", "--no-git", "--analytics-disable", "--no-show-release-notes",
            "--no-detect-urls", "--no-fancy-input", "--encoding", "utf-8", "--map-tokens", "0", "--max-chat-history-tokens", "1000000",

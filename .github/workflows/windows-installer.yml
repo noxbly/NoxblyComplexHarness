@@ -1,0 +1,77 @@
+# Windows 설치 파일 자동 빌드 (코드 서명 없음)
+# - 판 태그(v1.4.1 등)를 올리면: 빌드 → 설치·실행 시험 → Releases 초안에 설치 파일과 SHA-256 을 올림
+# - Actions 화면에서 직접 실행(workflow_dispatch)하면: 빌드·시험 후 결과를 Artifacts 로만 남김
+name: windows-installer
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: 판 번호 확인 (태그 = web/package.json version)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $v = (Get-Content web/package.json -Raw | ConvertFrom-Json).version
+          if ("v$v" -ne "${{ github.ref_name }}") { throw "태그 ${{ github.ref_name }} 와 web/package.json version($v)이 다릅니다" }
+
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          $c = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $c) { choco install innosetup -y --no-progress; $c = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          "ISCC=$c" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: 빌드
+        run: node packaging/windows/build.js
+
+      - name: 설치·실행 시험
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem dist\NCH-Setup-*-x64.exe | Select-Object -First 1
+          $dir = "$env:RUNNER_TEMP\nch-install"
+          Start-Process $exe.FullName -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',"/DIR=$dir" -Wait
+          $env:NCH_PORT = '9999'; $env:NCH_NO_BROWSER = '1'; $env:NCH_DATA_DIR = "$env:RUNNER_TEMP\nch-data"
+          $p = Start-Process "$dir\runtime\node\node.exe" -ArgumentList "`"$dir\nch-launcher.js`"" -PassThru -RedirectStandardOutput "$env:RUNNER_TEMP\nch.out"
+          $ok = $false
+          for ($i = 0; $i -lt 60 -and -not $ok; $i++) {
+            Start-Sleep 2
+            try { $r = Invoke-WebRequest http://127.0.0.1:9999/login -UseBasicParsing -TimeoutSec 3; $ok = $r.StatusCode -eq 200 -and $r.Content -match 'NCH' } catch {}
+          }
+          Get-Content "$env:RUNNER_TEMP\nch.out" -ErrorAction SilentlyContinue
+          Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -like "$dir\*" } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
+          if (-not $ok) { throw '설치한 NCH 의 로그인 화면이 열리지 않았습니다' }
+          & "$dir\runtime\python\python.exe" -m aider --version
+          if ($LASTEXITCODE) { throw 'aider 실행 실패' }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nch-windows-installer
+          path: |
+            dist/NCH-Setup-*-x64.exe
+            dist/NCH-Setup-*-x64.exe.sha256
+
+      - name: Releases 초안에 올리기
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = Get-ChildItem dist\NCH-Setup-*-x64.exe, dist\NCH-Setup-*-x64.exe.sha256 | ForEach-Object { $_.FullName }
+          gh release view "${{ github.ref_name }}" 2>$null
+          if ($LASTEXITCODE) { gh release create "${{ github.ref_name }}" --draft --title "NCH ${{ github.ref_name }}" --notes "Windows 설치 파일 (코드 서명 없음 — SmartScreen 경고가 뜨면 '추가 정보 → 실행')" @files }
+          else { gh release upload "${{ github.ref_name }}" @files --clobber }

@@ -50,6 +50,10 @@
 
 ## 설치와 실행
 
+**Windows 설치 파일**: [Releases](https://github.com/noxbly/NoxblyComplexHarness/releases)에서 `NCH-Setup-<판>-x64.exe`를 내려받아 실행하면 됩니다(관리자 권한 불필요). Node·Python·aider·검증용 브라우저가 들어 있어 따로 설치할 것은 [Ollama](https://ollama.com/download)뿐입니다. 아직 코드 서명이 없어 SmartScreen 경고가 뜨면 **추가 정보 → 실행**을 누르세요. 만드는 법은 [packaging/README.md](packaging/README.md).
+
+소스에서 직접 실행하려면:
+
 ```bash
 git clone https://github.com/noxbly/NoxblyComplexHarness.git nch && cd nch
 npm i && npx playwright install chromium     # 검증용 브라우저(최초 1회)

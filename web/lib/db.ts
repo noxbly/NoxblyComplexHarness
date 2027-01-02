@@ -10,7 +10,7 @@
 import fs from 'fs';
 import path from 'path';
 import { Pool, type PoolClient } from 'pg';
-import { VIZ_ROOT } from './config';
+import { DATA_DIR } from './config';
 import { SCHEMA_SQL } from './schema';
 
 /**
@@ -18,7 +18,7 @@ import { SCHEMA_SQL } from './schema';
  *  1) 환경 변수 VIZ_DB_*(web/.env.local 포함)가 있으면 그것 — 화면에서는 읽기 전용
  *  2) 없으면 환경설정 화면에서 저장한 파일 VIZ_ROOT/.viz-db-config.json (비밀번호 평문 — git 제외, 소유자만 읽기)
  */
-export const DB_CONFIG_FILE = path.join(VIZ_ROOT, '.viz-db-config.json');
+export const DB_CONFIG_FILE = path.join(DATA_DIR, '.viz-db-config.json');
 export const DEFAULT_PORT = '5432';
 export const DEFAULT_NAME = 'nch';
 

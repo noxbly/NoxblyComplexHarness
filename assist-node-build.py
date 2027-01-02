@@ -170,7 +170,7 @@ def build_node(B, base, res, mode, tests, timeout, log, state, check_files=()):
             return B.run_cmd(cmd, root, env, timeout, log)
     else:
         cli = B.container_cli()
-        cache = os.path.join(os.path.dirname(os.path.abspath(__file__)), "migrations", ".cache", "npm")
+        cache = os.path.join(os.environ.get("VIZ_DATA_DIR") or os.path.dirname(os.path.abspath(__file__)), "migrations", ".cache", "npm")
         os.makedirs(cache, exist_ok=True)
         basecmd = [cli, "run", "--rm", "--memory", "2g", "--cpus", "2", "--pids-limit", "512", "--cap-drop", "ALL",
                    "--security-opt", "no-new-privileges", "-e", "CI=1", "-e", "NO_COLOR=1", "-e", "NEXT_TELEMETRY_DISABLED=1",

@@ -27,7 +27,8 @@ import time
 import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-CONFIG = os.path.join(ROOT, ".viz-harness.json")
+DATA_DIR = os.environ.get("VIZ_DATA_DIR") or ROOT   # 설치 파일은 데이터 폴더를 따로 둠(harness.py DATA_DIR 과 같음)
+CONFIG = os.path.join(DATA_DIR, ".viz-harness.json")
 MODES = ("auto", "container", "local")
 IMAGE_MAVEN = os.environ.get("HARNESS_MIGRATE_IMAGE", "maven:3.9-eclipse-temurin-21")
 IMAGE_JDK = os.environ.get("HARNESS_MIGRATE_JDK_IMAGE", "eclipse-temurin:21-jdk")
@@ -409,7 +410,7 @@ def build_tree(src, res, kind, tests, timeout, log, st):
         code, text = run_cmd(cmd, root, env, timeout, log)
     else:
         cli = container_cli()
-        cache = os.path.join(ROOT, "migrations", ".cache", "m2" if tool == "maven" else "gradle")
+        cache = os.path.join(DATA_DIR, "migrations", ".cache", "m2" if tool == "maven" else "gradle")
         os.makedirs(cache, exist_ok=True)
         base = [cli, "run", "--rm", "--memory", "2g", "--cpus", "2", "--pids-limit", "512", "--cap-drop", "ALL",
                 "--security-opt", "no-new-privileges", "-v", f"{root_abs}:/w", "-w", "/w"]

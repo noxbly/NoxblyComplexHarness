@@ -11,7 +11,7 @@
 import { spawn } from 'child_process';
 import fs from 'fs';
 import path from 'path';
-import { VIZ_ROOT } from './config';
+import { DATA_DIR } from './config';
 import { readHarnessConfig } from './harness-config';
 
 export type ImageModelId = 'sdturbo' | 'zimage' | 'inpaint' | 'upscale';
@@ -50,7 +50,7 @@ export const IMAGE_MODELS: ImageModel[] = [
 ];
 export const modelById = (id: string) => IMAGE_MODELS.find((m) => m.id === id) ?? null;
 
-export const imageGenDir = () => readHarnessConfig().imageGenDir || process.env.VIZ_IMAGE_GEN_DIR || path.join(VIZ_ROOT, 'tools', 'sd');
+export const imageGenDir = () => readHarnessConfig().imageGenDir || process.env.VIZ_IMAGE_GEN_DIR || path.join(DATA_DIR, 'tools', 'sd');
 const exeName = process.platform === 'win32' ? 'sd-cli.exe' : 'sd-cli';
 
 /** 엔진 실행 파일 — 우리가 푼 bin/ 우선, 예전 실측 폴더(bin-vulkan·bin-cpu)도 찾음 */

@@ -69,7 +69,7 @@ def run_aider(model, cwd, files, message, calls, n, timeout):
     with open(msg_path, "w", encoding="utf-8") as f:
         f.write(message)
     lines = sum(len((R.read_text(os.path.join(cwd, x))[0] or "").splitlines()) for x in files)
-    cmd = [aider, "--model", model, "--message-file", msg_path, "--yes-always", "--no-auto-commits", "--no-show-model-warnings",
+    cmd = [*R.H().aider_argv(aider), "--model", model, "--message-file", msg_path, "--yes-always", "--no-auto-commits", "--no-show-model-warnings",
            "--no-suggest-shell-commands", "--no-check-update", "--no-pretty", "--no-stream", "--no-git", "--analytics-disable",
            "--no-show-release-notes", "--no-detect-urls", "--no-fancy-input", "--encoding", "utf-8", "--map-tokens", "0",
            "--max-chat-history-tokens", "1000000",

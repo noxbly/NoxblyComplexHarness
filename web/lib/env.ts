@@ -106,7 +106,8 @@ export async function checkEnv(): Promise<EnvReport> {
   const aiderBin = findAider();
   const [py, aider, pw, version, tags, ps, javac, junit, sandbox] = await Promise.all([
     run(PYTHON, ['--version']),
-    aiderBin.path ? run(aiderBin.path, ['--version'], VIZ_ROOT, 30000) : Promise.resolve({ ok: false, out: '' }),
+    // HARNESS_AIDER 가 python 실행 파일이면 python -m aider (설치 파일 내장 Python — harness.py aider_argv 와 같음)
+    aiderBin.path ? run(aiderBin.path, /^python3?(\.exe)?$/i.test(path.basename(aiderBin.path)) ? ['-m', 'aider', '--version'] : ['--version'], VIZ_ROOT, 30000) : Promise.resolve({ ok: false, out: '' }),
     run('node', ['-e', "const p=require('playwright');const e=p.chromium.executablePath();console.log((require('fs').existsSync(e)?'OK ':'MISSING ')+e)"]),
     getJson(`${OLLAMA_URL}/api/version`),
     getJson(`${OLLAMA_URL}/api/tags`),
@@ -120,7 +121,7 @@ export async function checkEnv(): Promise<EnvReport> {
   checks.push({ key: 'harness', label: 'harness.py · verify.js', state: fs.existsSync(HARNESS) && fs.existsSync(path.join(VIZ_ROOT, 'verify.js')) ? 'ok' : 'fail', detail: VIZ_ROOT });
 
   if (aider.ok) {
-    const ver = aider.out.split('\n').pop() || aider.out;
+    const ver = (aider.out.split('\n').pop() || aider.out).replace(/^__main__\.py\b/, 'aider'); // python -m aider 는 __main__.py 0.86.2 로 찍힘
     checks.push({ key: 'aider', label: 'aider', state: 'ok', detail: aiderBin.viaPath ? ver : `${ver} · ${aiderBin.path}` });
   } else {
     checks.push({

@@ -16,7 +16,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import * as db from './db';
-import { VIZ_ROOT } from './config';
+import { DATA_DIR } from './config';
 
 export { issueToken, readToken, SESSION_COOKIE, SESSION_SECONDS } from './auth-edge';
 
@@ -31,7 +31,7 @@ export const MIN_PASSWORD_LENGTH = 12;
 export const DEFAULT_USERNAME = 'root';
 export const DEFAULT_PASSWORD = 'root1234!';
 
-const USERS_FILE = path.join(VIZ_ROOT, '.viz-users.json');
+const USERS_FILE = path.join(DATA_DIR, '.viz-users.json');
 
 // ── 등급 ──────────────────────────────────────────────────────────────
 export type Role = 'full' | 'normal';

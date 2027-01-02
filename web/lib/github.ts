@@ -19,7 +19,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { VIZ_ROOT } from './config';
+import { DATA_DIR } from './config';
 
 export interface GitRepo {
   id: string;
@@ -35,7 +35,7 @@ export interface GitRepo {
 }
 export interface GitLog { at: string; by: string; repo: string; branch: string; source: string; ok: boolean; error?: string; url?: string }
 
-const FILE = path.join(VIZ_ROOT, '.viz-git.json');
+const FILE = path.join(DATA_DIR, '.viz-git.json');
 const MASK = '__masked__:';
 const OWNER_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
 const REPO_RE = /^[A-Za-z0-9._-]{1,100}$/;

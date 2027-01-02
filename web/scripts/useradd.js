@@ -30,12 +30,13 @@ const path = require('path');
 })();
 
 const VIZ_ROOT = process.env.VIZ_ROOT || path.resolve(__dirname, '..', '..');
-const USERS_FILE = path.join(VIZ_ROOT, '.viz-users.json');
+const DATA_DIR = process.env.VIZ_DATA_DIR || VIZ_ROOT;
+const USERS_FILE = path.join(DATA_DIR, '.viz-users.json');
 
 // 환경 변수에 DB 접속 정보가 없으면 환경설정 화면에서 저장한 파일을 쓴다(lib/db.ts 와 같은 규칙)
 if (!(process.env.VIZ_DB_HOST && process.env.VIZ_DB_USER && process.env.VIZ_DB_PASSWORD)) {
   try {
-    const c = JSON.parse(fs.readFileSync(path.join(VIZ_ROOT, '.viz-db-config.json'), 'utf8'));
+    const c = JSON.parse(fs.readFileSync(path.join(DATA_DIR, '.viz-db-config.json'), 'utf8'));
     const map = { host: 'VIZ_DB_HOST', port: 'VIZ_DB_PORT', user: 'VIZ_DB_USER', password: 'VIZ_DB_PASSWORD', name: 'VIZ_DB_NAME', ssl: 'VIZ_DB_SSL' };
     for (const [k, env] of Object.entries(map)) if (!process.env[env] && c[k]) process.env[env] = String(c[k]);
   } catch {

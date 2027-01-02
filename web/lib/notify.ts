@@ -25,7 +25,7 @@ import fs from 'fs';
 import https from 'https';
 import net from 'net';
 import path from 'path';
-import { VIZ_ROOT } from './config';
+import { DATA_DIR } from './config';
 
 export const CHANNEL_KINDS = ['discord', 'slack', 'webhook', 'email'] as const;
 export type ChannelKind = (typeof CHANNEL_KINDS)[number];
@@ -61,7 +61,7 @@ export interface NotifyEvent {
 
 export interface LogEntry { at: string; channel: string; kind: ChannelKind; event: string; ok: boolean; error?: string; test?: boolean }
 
-const FILE = path.join(VIZ_ROOT, '.viz-notify.json');
+const FILE = path.join(DATA_DIR, '.viz-notify.json');
 const MASK = '__masked__:';
 const LOG_MAX = 50;
 

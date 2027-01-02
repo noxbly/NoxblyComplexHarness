@@ -54,3 +54,6 @@ __pycache__/
 
 # VS Code Java 확장이 시험 예제를 열며 만드는 빌드 폴더
 /regress/assist/fixtures/*/bin/
+
+# 설치 파일 빌드 결과·내려받은 구성 요소 (packaging/windows/build.js)
+/dist/

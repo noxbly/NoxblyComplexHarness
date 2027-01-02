@@ -13,7 +13,7 @@ import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { spawn } from 'child_process';
-import { PYTHON, VIZ_ROOT } from './config';
+import { DATA_DIR, PYTHON, VIZ_ROOT } from './config';
 import { newId } from './runs';
 import { projectCard, ProjectCard } from './assist-card';
 import { forget, learn, Learned, learnedBoost, LearnSource, loadLearned } from './assist-learn';
@@ -22,7 +22,7 @@ import { approvedMap, loadGlossary } from './assist-glossary';
 import { aggregate, classify, ModelStat, QType, Sample } from './assist-models';
 import { shareRemoved, shareSaved } from './assist-share';
 
-export const ASSIST_DIR = process.env.HARNESS_ASSIST_DIR || path.join(VIZ_ROOT, 'assist');
+export const ASSIST_DIR = process.env.HARNESS_ASSIST_DIR || path.join(DATA_DIR, 'assist');
 export const ASSIST_ID_RE = /^\d{8}-\d{6}-[a-z0-9]{4}$/;
 export const CHAT_ID_RE = /^c-[a-z0-9]{10}$/;
 export const ASSIST_MAX_BYTES = 200 * 1024 * 1024;
@@ -462,7 +462,7 @@ class Assist {
    * 성적 표본 — 대화(👍·인용 확인·정정·👎·'확인할 수 없음' 이 있는 답만, 알 수 없는 답은 뺌) + 재평가 결과(프로젝트 reeval.json·regress/results/assist-real-*.json).
    * 1분 동안 캐시. resultsDir: 저장소 regress/results(기본 web 의 한 단계 위)
    */
-  modelSamples(resultsDir = path.resolve(process.cwd(), '..', 'regress', 'results')): Sample[] {
+  modelSamples(resultsDir = path.join(VIZ_ROOT, 'regress', 'results')): Sample[] {
     if (this.statsCache && Date.now() - this.statsCache.at < 60_000) return this.statsCache.samples;
     const out: Sample[] = [];
     const fromReeval = (j: { at?: string; finishedAt?: string; model?: string; results?: Record<string, { rows?: { q: string; model?: string; answerHit?: boolean | null; verified?: boolean | null; sec: number }[] }> } | null) => {

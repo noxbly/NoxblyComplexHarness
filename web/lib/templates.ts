@@ -9,7 +9,7 @@
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
-import { VIZ_ROOT } from './config';
+import { DATA_DIR } from './config';
 import * as db from './db';
 
 export const TEMPLATE_MODES = ['html', 'viz', 'spa', 'java'] as const;
@@ -32,7 +32,7 @@ export interface Template {
 
 export class InvalidTemplate extends Error {}
 
-const FILE = path.join(VIZ_ROOT, '.viz-templates.json');
+const FILE = path.join(DATA_DIR, '.viz-templates.json');
 const MAX = 200;
 
 function normalize(p: Record<string, unknown>): Pick<Template, 'name' | 'mode' | 'spaFramework' | 'multiPage' | 'task'> {

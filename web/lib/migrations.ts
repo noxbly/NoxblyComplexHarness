@@ -18,11 +18,11 @@
 import fs from 'fs';
 import path from 'path';
 import { ChildProcess, spawn } from 'child_process';
-import { PYTHON, VIZ_ROOT } from './config';
+import { DATA_DIR, PYTHON, VIZ_ROOT } from './config';
 import { newId } from './runs';
 import { clip, notifyDone } from './notify';
 
-export const MIGRATIONS_DIR = process.env.HARNESS_MIGRATIONS_DIR || path.join(VIZ_ROOT, 'migrations');
+export const MIGRATIONS_DIR = process.env.HARNESS_MIGRATIONS_DIR || path.join(DATA_DIR, 'migrations');
 export const MIGRATION_ID_RE = /^\d{8}-\d{6}-[a-z0-9]{4}$/;
 export const MIGRATION_MAX_BYTES = 200 * 1024 * 1024;
 export const MIGRATION_EXT = ['.zip', '.tar', '.tar.gz', '.tgz'] as const;
