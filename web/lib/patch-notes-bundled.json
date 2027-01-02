@@ -1,6 +1,20 @@
 {
-  "generatedAt": "2027-01-02T05:21:22.647Z",
+  "generatedAt": "2027-01-02T11:15:48.961Z",
   "notes": [
+    {
+      "id": 24,
+      "version": "1.4.2",
+      "category": "IMPROVE",
+      "releasedAt": "2027-01-02",
+      "ko": {
+        "title": "화면 언어를 브라우저 언어로 설정",
+        "content": "- 처음 접속하면 브라우저 언어(한국어·English·中文·日本語)로 화면이 바로 보입니다. 그 밖의 언어면 영어로 보입니다.\n- 화면에서 고른 언어는 그대로 기억합니다. 예전 판에서 고른 언어도 이어집니다.\n- 한국어가 잠깐 보였다가 바뀌던 깜빡임이 없어졌습니다."
+      },
+      "en": {
+        "title": "Interface opens in your browser language",
+        "content": "- On first visit NCH now shows the interface in your browser language (Korean, English, Chinese or Japanese). Other languages get English.\n- The language you pick is remembered, including a choice made in an earlier version.\n- Korean no longer flashes briefly before switching to your language."
+      }
+    },
     {
       "id": 23,
       "version": "1.4.1",
