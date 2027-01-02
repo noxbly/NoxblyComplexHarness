@@ -227,10 +227,10 @@ jobs:
         with:
           name: nch-macos-${{ matrix.arch }}
           path: |
-            dist/NCH-*-macOS-*.dmg
-            dist/NCH-*-macOS-*.dmg.sha256
-            dist/nch-*-macos-*.tar.gz
-            dist/nch-*-macos-*.tar.gz.sha256
+            dist/NCH-*macOS-*.dmg
+            dist/NCH-*macOS-*.dmg.sha256
+            dist/nch-*macos-*.tar.gz
+            dist/nch-*macos-*.tar.gz.sha256
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
