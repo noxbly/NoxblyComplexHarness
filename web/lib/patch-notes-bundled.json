@@ -1,6 +1,34 @@
 {
-  "generatedAt": "2027-01-01T15:42:17.440Z",
+  "generatedAt": "2027-01-02T05:21:22.647Z",
   "notes": [
+    {
+      "id": 23,
+      "version": "1.4.1",
+      "category": "FIX",
+      "releasedAt": "2027-01-02",
+      "ko": {
+        "title": "macOS 안내 창 정리, 서버 연결 오류 안내",
+        "content": "- macOS: NCH를 켜면 \"켜졌습니다\" 창에 [확인]만 뜹니다. 눌러도 NCH는 계속 켜져 있습니다.\n- macOS: 끄려면 NCH를 한 번 더 실행해 [NCH 끄기]를 누릅니다. 끄기 전에 한 번 더 묻습니다.\n- 로그인·암호 변경 화면: NCH 서버에 연결하지 못하면 \"NCH 서버에 연결할 수 없습니다. NCH가 켜져 있는지 확인하세요.\"라고 안내합니다. 예전에는 브라우저 오류 문구(\"Load failed\")가 그대로 나왔습니다."
+      },
+      "en": {
+        "title": "Clearer macOS status window, server connection message",
+        "content": "- macOS: starting NCH now shows a \"NCH is running\" window with only [OK]; NCH keeps running after you close it.\n- macOS: to stop NCH, open it again and click [NCH 끄기]. You will be asked to confirm.\n- Sign-in and password pages now say \"Cannot connect to the NCH server. Check that NCH is running.\" instead of the browser's \"Load failed\"."
+      }
+    },
+    {
+      "id": 22,
+      "version": "1.4.0",
+      "category": "IMPROVE",
+      "releasedAt": "2027-01-02",
+      "ko": {
+        "title": "공개판 출시 — 오픈소스(MIT) 공개와 Windows 설치 파일 제공",
+        "content": "- NCH를 MIT 라이선스 오픈소스로 공개했습니다(GitHub noxbly/NoxblyComplexHarness).\n- Windows 설치 파일(NCH-Setup-x64.exe)을 GitHub Releases에서 받을 수 있습니다. 관리자 권한 없이 사용자 폴더에 설치되며, 설치 화면은 한국어·영어·중국어·일본어를 지원합니다.\n- 설치본에 Node.js·Python·aider·Chromium이 함께 들어 있어 따로 설치할 필요가 없습니다.\n- 실행하면 데이터 폴더와 세션 키를 자동으로 만들고, 이미 실행 중이면 브라우저만 엽니다.\n- 프로그램과 데이터(설정·실행 기록 등) 폴더를 나눠 둘 수 있으며, 제거할 때 데이터를 지울지 묻습니다.\n- 저장 방식으로 파일(기본)과 PostgreSQL 중 하나를 고를 수 있습니다.\n- 첫 로그인 때 기본 비밀번호를 반드시 바꾸도록 했고, 외부 접속은 허용한 IP 대역만 통과합니다.\n- 기본 모델을 qwen2.5-coder 7b로 바꾸고, 로그인 화면 안내 문구를 다듬었습니다."
+      },
+      "en": {
+        "title": "First public release — open source (MIT) and Windows installer",
+        "content": "- NCH is now open source under the MIT License (GitHub noxbly/NoxblyComplexHarness).\n- A Windows installer (NCH-Setup-x64.exe) is available on GitHub Releases. It installs to your user folder without admin rights, and setup is available in Korean, English, Chinese and Japanese.\n- Node.js, Python, aider and Chromium are bundled, so nothing else needs to be installed.\n- On launch, NCH creates its data folder and session key automatically, and only opens the browser if it is already running.\n- Program and data (settings, run history, etc.) can live in separate folders; uninstalling asks whether to delete your data.\n- Storage can be files (default) or PostgreSQL.\n- The default password must be changed at first login, and external access is limited to allowed IP ranges.\n- The default model is now qwen2.5-coder 7b, and the login screen message has been refined."
+      }
+    },
     {
       "id": 21,
       "version": "1.3.3",
