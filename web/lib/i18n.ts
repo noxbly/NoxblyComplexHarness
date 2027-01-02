@@ -20,7 +20,36 @@ export const LANGS: { code: Lang; label: string }[] = [
 export const LOCALE: Record<Lang, string> = { ko: 'ko-KR', en: 'en-US', zh: 'zh-CN', ja: 'ja-JP' };
 
 export const LANG_KEY = 'viz_lang';
+/** 사용자가 고른 언어를 서버도 읽도록 남기는 쿠키 이름(localStorage 키와 같음) */
+export const LANG_COOKIE = LANG_KEY;
+/** 화면 코드의 원문 언어(사전의 키) — 번역 없이 그대로 보여 주는 언어 */
 const DEFAULT_LANG: Lang = 'ko';
+/** 고른 언어도 없고 브라우저 언어도 지원하지 않을 때 보여 줄 언어 */
+export const FALLBACK_LANG: Lang = 'en';
+
+export function isLang(v: unknown): v is Lang {
+  return v === 'ko' || v === 'en' || v === 'zh' || v === 'ja';
+}
+
+/**
+ * 처음 그릴 언어 고르기 — ① 사용자가 고른 언어(쿠키) ② 브라우저 언어(Accept-Language, q 값 순서) ③ 영어.
+ * 'zh-TW'·'ja-JP' 처럼 지역이 붙어도 앞부분(zh·ja)으로 맞춤. 번체(zh-TW·zh-HK)도 간체 화면으로 나감.
+ */
+export function pickLang(chosen: string | null | undefined, acceptLanguage: string | null | undefined): Lang {
+  if (isLang(chosen)) return chosen;
+  const prefs = (acceptLanguage ?? '')
+    .split(',')
+    .map((part, i) => {
+      const [tag, ...params] = part.trim().split(';');
+      const q = params.map((p) => p.trim()).find((p) => p.startsWith('q='));
+      const w = q ? Number(q.slice(2)) : 1;
+      return { base: tag.trim().toLowerCase().split('-')[0], w: Number.isFinite(w) ? w : 0, i };
+    })
+    .filter((p) => p.base && p.w > 0)
+    .sort((a, b) => b.w - a.w || a.i - b.i);
+  for (const p of prefs) if (isLang(p.base)) return p.base;
+  return FALLBACK_LANG;
+}
 
 /** 한국어 원문 → 영어. 다른 언어(zh/ja)는 각자 파일에 같은 키로. */
 export const DICT: Record<string, string> = {
