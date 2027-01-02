@@ -10,6 +10,14 @@
 
 ![PC 한 대 구성](docs/images/2027-01-01-nch-single-pc-architecture.png)
 
+## 화면
+
+디자인 화면(한국어) — 설명으로 시안 여러 장을 그리고, 마음에 드는 것을 고품질로 다시 그리거나 2배·4배로 키웁니다.
+
+[![NCH 디자인 화면](docs/images/2027-01-02-nch-design-ko-preview.png)](docs/images/2027-01-02-nch-design-ko.png)
+
+[전체 화면 보기](docs/images/2027-01-02-nch-design-ko.png)
+
 ## 주요 기능
 
 | 메뉴 | 하는 일 |

@@ -10,6 +10,14 @@
 
 ![PC 1 台構成](docs/images/2027-01-01-nch-single-pc-architecture.png)
 
+## 画面
+
+デザイン画面（日本語）— 説明からラフを何枚か描き、気に入ったものを高品質で描き直したり 2 倍・4 倍に拡大したりします。
+
+[![NCH デザイン画面](docs/images/2027-01-02-nch-design-ja-preview.png)](docs/images/2027-01-02-nch-design-ja.png)
+
+[ページ全体を見る](docs/images/2027-01-02-nch-design-ja.png)
+
 ## 主な機能
 
 | メニュー | できること |

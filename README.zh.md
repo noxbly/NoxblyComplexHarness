@@ -10,6 +10,14 @@
 
 ![单台 PC 配置](docs/images/2027-01-01-nch-single-pc-architecture.png)
 
+## 界面
+
+设计界面（中文）— 根据描述生成多张草图，把喜欢的重新以高质量绘制，或放大 2 倍、4 倍。
+
+[![NCH 设计界面](docs/images/2027-01-02-nch-design-zh-preview.png)](docs/images/2027-01-02-nch-design-zh.png)
+
+[查看完整页面](docs/images/2027-01-02-nch-design-zh.png)
+
 ## 主要功能
 
 | 菜单 | 功能 |

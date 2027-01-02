@@ -10,6 +10,14 @@
 
 ![Single-PC setup](docs/images/2027-01-01-nch-single-pc-architecture.png)
 
+## Screenshot
+
+Design screen (English) — draw several quick drafts from a description, then redraw the one you like in high quality or upscale it 2× / 4×.
+
+[![NCH design screen](docs/images/2027-01-02-nch-design-en-preview.png)](docs/images/2027-01-02-nch-design-en.png)
+
+[View the full page](docs/images/2027-01-02-nch-design-en.png)
+
 ## Features
 
 | Menu | What it does |
