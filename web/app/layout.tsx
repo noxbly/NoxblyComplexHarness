@@ -6,7 +6,6 @@ import LangSwitcher from '@/components/LangSwitcher';
 import SessionGuard from '@/components/SessionGuard';
 import Sidebar from '@/components/Sidebar';
 import ThemeProvider from '@/components/ThemeProvider';
-import TopbarTagline from '@/components/TopbarTagline';
 import UserBar from '@/components/UserBar';
 import { isLang, LANG_COOKIE, pickLang, translate } from '@/lib/i18n';
 import { THEME_INIT } from '@/lib/theme';
@@ -51,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <span className="muted small">Noxbly Complex Harness</span>
             <span className="grow" />
-            <TopbarTagline />
+            {/* 2027-01-02 상단 바 소개 문구 배지 삭제(사용자 요청) — 같은 소개가 로그인 카드·페이지 설명(meta)에 있음 */}
             <LangSwitcher />
             <UserBar />
           </header>
