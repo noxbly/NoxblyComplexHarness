@@ -60,6 +60,8 @@
 
 **Windows 安装程序**：[直接下载最新版(NCH-Setup-x64.exe)](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-Setup-x64.exe)，或从 [Releases](https://github.com/noxbly/NoxblyComplexHarness/releases) 下载 `NCH-Setup-<版本>-x64.exe` 并运行即可（无需管理员权限）。已内置 Node、Python、aider 和验证用浏览器，只需另外安装 [Ollama](https://ollama.com/download)。安装程序暂未进行代码签名，如出现 SmartScreen 警告，请点击 **更多信息 → 仍要运行**。构建方法见 [packaging/README.md](packaging/README.md)。
 
+**Linux 安装包**（x64）：Ubuntu/Debian 下载 [nch_amd64.deb](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/nch_amd64.deb)，执行 `sudo apt install ./nch_amd64.deb` 后运行 `nch`；其他发行版解压 [nch-linux-x64.tar.gz](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/nch-linux-x64.tar.gz) 后运行 `./nch`。
+
 从源码运行：
 
 ```bash

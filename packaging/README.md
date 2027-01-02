@@ -1,6 +1,6 @@
 # 설치 파일 만들기
 
-비개발자가 내려받아 바로 쓸 수 있는 설치 파일을 만드는 곳입니다. 지금은 **Windows(x64)** 만 있습니다. macOS·Linux 는 이후에 추가합니다.
+비개발자가 내려받아 바로 쓸 수 있는 설치 파일을 만드는 곳입니다. 지금은 **Windows(x64)** 와 **Linux(x64 · .deb·.tar.gz)** 가 있습니다. macOS 는 이후에 추가합니다.
 
 | 파일 | 하는 일 |
 |---|---|
@@ -8,6 +8,9 @@
 | `windows/build.js` | 구성 요소를 받아(SHA-256 확인) 설치 폴더를 꾸미고 Inno Setup 으로 설치 파일을 만듦 |
 | `windows/nch.iss` | Inno Setup 스크립트 (관리자 권한 없이 사용자 폴더에 설치, 한국어·영어·중국어·일본어) |
 | `windows/nch.ico` | 아이콘 |
+| `linux/build.js` | Linux 용 — 같은 구성 요소를 받아 `.deb`(Ubuntu·Debian)와 `.tar.gz` 를 만듦 |
+| `linux/nch.png` | 아이콘 (시작 메뉴 항목) |
+| `../.github/workflows/installers.yml` | 판 태그를 올리면 Windows·Linux 를 빌드·시험하고 Releases 초안 하나에 올림 |
 
 ## Windows 설치 파일 빌드
 
@@ -23,11 +26,37 @@ node packaging/windows/build.js
 - 판 번호는 `web/package.json` 의 `version` 을 씁니다.
 - 내려받은 구성 요소는 `dist/cache` 에 남아 다음 빌드부터는 다시 받지 않습니다.
 - `--no-installer` 를 붙이면 `dist/stage/NCH`(설치될 폴더 모양)까지만 만듭니다.
-- 판 태그(`v1.4.1` 등)를 올리면 GitHub Actions(`.github/workflows/windows-installer.yml`)가 같은 빌드를 하고, 설치·실행 시험 뒤 Releases 초안에 올립니다.
+- 판 태그(`v1.4.1` 등)를 올리면 GitHub Actions(`.github/workflows/installers.yml`)가 Windows·Linux 를 빌드하고, 설치·실행 시험을 모두 통과하면 Releases 초안 하나에 올립니다.
 - Releases 에는 `NCH-Setup-<판>-x64.exe` 와 판 번호 없는 같은 파일 `NCH-Setup-x64.exe`(각각 `.sha256`)를 올립니다. 게시한 최신 판은 늘 같은 주소로 받을 수 있습니다: https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-Setup-x64.exe
   (초안·시험판(pre-release)은 "최신"에 들어가지 않으므로 게시해야 이 주소가 새 판을 가리킵니다)
 
-## 설치하면
+## Linux 설치 파일 빌드
+
+필요한 것: Linux x64(glibc, 예: Ubuntu 22.04 이상), git, Node 18 이상, tar·xz, dpkg-deb, 인터넷
+
+```bash
+node packaging/linux/build.js
+# → dist/nch_<판>_amd64.deb · dist/nch-<판>-linux-x64.tar.gz (각각 .sha256)
+```
+
+- Python 은 [python-build-standalone](https://github.com/astral-sh/python-build-standalone)(옮겨 써도 되는 Linux 용 Python)을 씁니다.
+- `--no-package` 를 붙이면 `dist/stage-linux/nch` 까지만 만듭니다.
+
+### Linux 에 설치하면
+
+| 형식 | 설치 | 위치 |
+|---|---|---|
+| `.deb` (Ubuntu·Debian) | `sudo apt install ./nch_<판>_amd64.deb` — Chromium 이 쓰는 시스템 라이브러리도 함께 설치 | 프로그램 `/opt/nch`, 실행 명령 `nch`, 시작 메뉴 **NCH** |
+| `.tar.gz` | 아무 곳에나 풀고 `./nch` 실행 | 푼 폴더 |
+
+- 데이터는 사용자마다 `~/.local/share/nch` 에 둡니다(`nch.env` 설정, 계정·실행 기록, `logs/nch.log`). 제거해도 남습니다.
+- `nch` 를 실행한 터미널을 닫거나 Ctrl+C 를 누르면 NCH 가 꺼집니다.
+- `.tar.gz` 는 Chromium 용 시스템 라이브러리를 직접 설치해야 할 수 있습니다(Ubuntu 24.04 예):
+  `sudo apt install libasound2t64 libatk-bridge2.0-0t64 libatk1.0-0t64 libcups2t64 libgbm1 libnss3 libxkbcommon0 libxcomposite1 libxdamage1 libxrandr2 libpango-1.0-0 libcairo2`
+- Linux 는 코드 서명이 필요 없습니다. 파일 확인은 `sha256sum -c nch_<판>_amd64.deb.sha256`.
+- 판 번호 없는 고정 주소: `releases/latest/download/nch_amd64.deb` · `releases/latest/download/nch-linux-x64.tar.gz`
+
+## Windows 에 설치하면
 
 | 위치 | 내용 |
 |---|---|

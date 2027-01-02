@@ -60,6 +60,8 @@
 
 **Windows 설치 파일**: [최신 판 바로 받기(NCH-Setup-x64.exe)](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-Setup-x64.exe) 또는 [Releases](https://github.com/noxbly/NoxblyComplexHarness/releases)에서 `NCH-Setup-<판>-x64.exe`를 내려받아 실행하면 됩니다(관리자 권한 불필요). Node·Python·aider·검증용 브라우저가 들어 있어 따로 설치할 것은 [Ollama](https://ollama.com/download)뿐입니다. 아직 코드 서명이 없어 SmartScreen 경고가 뜨면 **추가 정보 → 실행**을 누르세요. 만드는 법은 [packaging/README.md](packaging/README.md).
 
+**Linux 설치 파일**(x64): Ubuntu·Debian 은 [nch_amd64.deb](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/nch_amd64.deb)를 받아 `sudo apt install ./nch_amd64.deb` 후 `nch`, 그 밖의 배포판은 [nch-linux-x64.tar.gz](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/nch-linux-x64.tar.gz)를 풀고 `./nch` 를 실행합니다.
+
 소스에서 직접 실행하려면:
 
 ```bash
