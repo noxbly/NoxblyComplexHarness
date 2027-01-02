@@ -49,7 +49,7 @@ export const DICT: Record<string, string> = {
   '비밀번호 입력': 'Enter password',
   '계정이 없으면 서버에서': 'If you have no account, create one on the server with',
   '로 먼저 만드세요.': 'first.',
-  '운영자 전용입니다. 계정은 NCH 서버 관리자가 발급합니다.': 'For operators only. Accounts are issued by the NCH server administrator.',
+  '운영자 아이디와 암호를 입력해주세요.': 'Please enter your operator ID and password.',
 
   // components/Sidebar.tsx
   '실행': 'Run',

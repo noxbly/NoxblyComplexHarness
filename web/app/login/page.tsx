@@ -56,7 +56,7 @@ function LoginForm() {
              placeholder={t('비밀번호 입력')} onChange={(e) => setPassword(e.target.value)} />
       {error && <p className="err" role="alert">{error}</p>}
       <button className="btn login-btn" type="submit" disabled={busy}>{busy ? t('확인 중…') : t('로그인')}</button>
-      <p className="hint login-foot muted small">{t('운영자 전용입니다. 계정은 NCH 서버 관리자가 발급합니다.')}</p>
+      <p className="hint login-foot muted small">{t('운영자 아이디와 암호를 입력해주세요.')}</p>
     </form>
   );
 }
