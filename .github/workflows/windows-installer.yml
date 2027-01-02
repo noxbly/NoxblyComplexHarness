@@ -16,9 +16,9 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '24'
 
@@ -29,12 +29,19 @@ jobs:
           $v = (Get-Content web/package.json -Raw | ConvertFrom-Json).version
           if ("v$v" -ne "${{ github.ref_name }}") { throw "태그 ${{ github.ref_name }} 와 web/package.json version($v)이 다릅니다" }
 
-      - name: Inno Setup
+      - name: Inno Setup 7.1.1
+        # 빌드 서버에 깔린 Inno Setup 6 에는 중국어 간체 언어 파일이 없어서, 로컬과 같은 7.1.1 을 받아 씀(SHA-256 확인)
         shell: pwsh
         run: |
-          $c = @("${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:ProgramFiles\Inno Setup 6\ISCC.exe", "${env:ProgramFiles(x86)}\Inno Setup 7\ISCC.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
-          if (-not $c) { choco install innosetup -y --no-progress; $c = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
-          "ISCC=$c" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          $url = 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe'
+          $exe = "$env:RUNNER_TEMP\innosetup.exe"
+          Invoke-WebRequest $url -OutFile $exe
+          $h = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
+          if ($h -ne '8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0') { throw "Inno Setup SHA-256 불일치: $h" }
+          $dir = "$env:RUNNER_TEMP\InnoSetup7"
+          Start-Process $exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/CURRENTUSER',"/DIR=$dir",'/NOICONS','/SP-' -Wait
+          if (-not (Test-Path "$dir\ISCC.exe")) { throw 'Inno Setup 설치 실패' }
+          "ISCC=$dir\ISCC.exe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: 빌드
         run: node packaging/windows/build.js

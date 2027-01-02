@@ -11,7 +11,7 @@
 
 ## Windows 설치 파일 빌드
 
-필요한 것: Windows 10 이상, git, Node 18 이상, 인터넷, [Inno Setup](https://jrsoftware.org/isinfo.php) 6.3 이상
+필요한 것: Windows 10 이상, git, Node 18 이상, 인터넷, [Inno Setup](https://jrsoftware.org/isinfo.php) 7 이상(6에는 중국어 간체 언어 파일이 없음)
 
 ```powershell
 # Inno Setup 을 흔하지 않은 곳에 설치했다면 ISCC 환경 변수로 지정

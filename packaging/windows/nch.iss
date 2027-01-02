@@ -1,4 +1,4 @@
-﻿; NCH Windows 설치 파일 (Inno Setup 6.3 이상 / 7) — packaging/windows/build.js 가 부름
+﻿; NCH Windows 설치 파일 (Inno Setup 7 이상 — 6 에는 ChineseSimplified.isl 이 없음) — packaging/windows/build.js 가 부름
 ;   ISCC /DAppVersion=1.4.0 /DSourceDir=dist\stage\NCH /DOutputDir=dist nch.iss
 ; 관리자 권한 없이 사용자 폴더(%LOCALAPPDATA%\Programs\NCH)에 설치. 데이터는 %LOCALAPPDATA%\NCH (실행기가 만듦).
 
