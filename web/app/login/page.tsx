@@ -24,11 +24,12 @@ function LoginForm() {
     setBusy(true);
     setError('');
     try {
+      // 서버가 꺼져 있으면 fetch 가 TypeError("Load failed"·"Failed to fetch")로 실패 — 브라우저 원문 대신 안내
       const r = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: username.trim(), password }),
-      });
+      }).catch(() => { throw new Error(t('NCH 서버에 연결할 수 없습니다. NCH가 켜져 있는지 확인하세요.')); });
       const j = await r.json().catch(() => ({})); // 본문이 없는 오류 응답이면 아래 상태 코드 문구로
       if (!r.ok) throw new Error(j.error || t('로그인 실패 ({status})', { status: r.status }));
       // 기본 비밀번호 그대로면 먼저 비밀번호 변경(바꾸면 원래 가려던 곳으로)

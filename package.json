@@ -1,6 +1,6 @@
 {
   "name": "noxbly-complex-harness",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "",
   "main": "verify.js",
   "scripts": {

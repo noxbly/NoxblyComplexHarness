@@ -1,40 +1,45 @@
 #!/bin/bash
-# NCH.app 실행 파일 (Contents/MacOS/NCH) — Finder 에서 두 번 누르면 이것이 돎.
-# 서버를 켜고 브라우저를 연 뒤, "NCH 가 켜져 있습니다 [브라우저 열기] [NCH 끄기]" 창을 띄움.
-# 그 창에서 "NCH 끄기"를 누르면 꺼짐. 터미널에서 직접 실행하면서 창 없이 쓰려면 NCH_NO_DIALOG=1.
+# NCH.app 실행 파일 (Contents/MacOS/NCH) — Finder·Launchpad 에서 누르면 이것이 돎.
+#
+#  · NCH 가 꺼져 있으면: 서버를 뒤에서 켜고 브라우저를 연 뒤 "켜졌습니다 [확인]" 창. 확인을 눌러도 NCH 는 계속 켜져 있음.
+#  · NCH 가 이미 켜져 있으면: 브라우저를 열고 "이미 켜져 있습니다 [NCH 끄기] [닫기]" 창. 끄기는 한 번 더 묻고 끔.
+#  (01-02 사용자 시험: 예전에는 창이 계속 떠 있고 [NCH 끄기]가 바로 꺼서, 창을 닫으려다 꺼 버리는 일이 생김)
+#
+# 터미널에서 창 없이 앞에서 돌리려면 NCH_NO_DIALOG=1 (Ctrl+C 로 끔).
 R="$(cd "$(dirname "$0")/../Resources/nch" && pwd)"
 NODE="$R/runtime/node/bin/node"
+LAUNCHER="$R/nch-launcher.js"
 export PYTHONDONTWRITEBYTECODE=1   # 앱 묶음 안에 캐시를 쓰지 않음(서명 봉인이 깨지지 않게)
 
 if [ "${NCH_NO_DIALOG:-}" = "1" ]; then
-  exec "$NODE" "$R/nch-launcher.js" "$@"
+  exec "$NODE" "$LAUNCHER" "$@"
 fi
+
+DATA="${NCH_DATA_DIR:-$HOME/Library/Application Support/NCH}"
+ask() { /usr/bin/osascript -e "$1" 2>/dev/null; }
 
 READY="$(mktemp -t nch-ready)"
 rm -f "$READY"
 export NCH_READY_FILE="$READY"
-"$NODE" "$R/nch-launcher.js" "$@" >/dev/null 2>&1 &
+# 뒤에서 켬 — 이 스크립트(앱)가 끝나도 NCH 는 계속 돎. 그래야 NCH 를 다시 눌렀을 때 "끄기" 창을 띄울 수 있음
+nohup "$NODE" "$LAUNCHER" "$@" >/dev/null 2>&1 &
 PID=$!
-trap 'kill "$PID" 2>/dev/null; rm -f "$READY"' EXIT
+disown "$PID" 2>/dev/null || true
 
-say() { /usr/bin/osascript -e "$1" 2>/dev/null; }
-DATA="${NCH_DATA_DIR:-$HOME/Library/Application Support/NCH}"
-
-# 준비되거나 멈출 때까지 기다림 (최대 90초)
-for _ in $(seq 1 180); do
+for _ in $(seq 1 180); do   # 준비되거나 멈출 때까지 (최대 90초)
   [ -s "$READY" ] && break
   kill -0 "$PID" 2>/dev/null || break
   sleep 0.5
 done
 
 if [ ! -s "$READY" ]; then
+  rm -f "$READY"
   if kill -0 "$PID" 2>/dev/null; then
-    say 'display dialog "NCH 가 90초 안에 준비되지 않았습니다. 잠시 뒤 브라우저에서 http://127.0.0.1:9999 를 열어 보세요.
+    ask 'display dialog "NCH 가 아직 준비 중입니다. 잠시 뒤 브라우저에서 http://127.0.0.1:9999 를 열어 보세요.
 
-NCH did not become ready in 90 seconds." buttons {"확인"} default button 1 with title "NCH"'
-    wait "$PID"
+NCH is still starting. Open http://127.0.0.1:9999 in a moment." buttons {"확인"} default button 1 with title "NCH"'
   else
-    say "display dialog \"NCH 를 켜지 못했습니다. 포트가 사용 중이거나 오류가 났습니다.
+    ask "display dialog \"NCH 를 켜지 못했습니다. 포트가 사용 중이거나 오류가 났습니다.
 기록: $DATA/logs/nch.log
 
 NCH could not start. See the log file above.\" buttons {\"확인\"} default button 1 with icon caution with title \"NCH\""
@@ -43,16 +48,35 @@ NCH could not start. See the log file above.\" buttons {\"확인\"} default butt
 fi
 
 read -r STATE URL < "$READY"
-if [ "$STATE" = "already" ]; then exit 0; fi   # 이미 켜져 있어 브라우저만 열었음
+rm -f "$READY"
 
-while kill -0 "$PID" 2>/dev/null; do
-  BTN="$(say "button returned of (display dialog \"NCH 가 켜져 있습니다 → $URL
-처음 로그인: root / root1234!
+if [ "$STATE" = "ready" ]; then
+  ask "display dialog \"NCH 가 켜졌습니다 → $URL
+브라우저에서 로그인하세요. 처음 로그인: root / root1234!
 
-NCH is running. Click \\\"NCH 끄기\\\" to stop it.\" buttons {\"브라우저 열기\", \"NCH 끄기\"} default button 1 with title \"NCH\")")"
-  case "$BTN" in
-    "NCH 끄기") kill "$PID" 2>/dev/null; wait "$PID" 2>/dev/null; exit 0 ;;
-    "브라우저 열기") /usr/bin/open "$URL" ;;
-    *) sleep 2 ;;   # 창이 닫히지 않게 다시 띄움
-  esac
-done
+[확인]을 눌러도 NCH 는 계속 켜져 있습니다.
+끄려면 NCH 를 한 번 더 실행해 [NCH 끄기]를 누르세요.
+
+NCH is running. To stop it, open NCH again and click [NCH 끄기].\" buttons {\"확인\"} default button 1 with title \"NCH\" giving up after 60" >/dev/null
+  exit 0
+fi
+
+# 이미 켜져 있었음 — 브라우저는 실행기가 열었음
+BTN="$(ask "button returned of (display dialog \"NCH 가 이미 켜져 있습니다 → $URL
+브라우저를 열었습니다.
+
+NCH is already running.\" buttons {\"NCH 끄기\", \"닫기\"} default button 2 cancel button 2 with title \"NCH\")")"
+[ "$BTN" = "NCH 끄기" ] || exit 0
+OK="$(ask "button returned of (display dialog \"NCH 를 끌까요?
+끄면 브라우저에서 하던 작업(실행 중인 생성·검증 포함)이 멈춥니다.
+
+Stop NCH? Running jobs will stop.\" buttons {\"취소\", \"끄기\"} default button 1 cancel button 1 with icon caution with title \"NCH\")")"
+[ "$OK" = "끄기" ] || exit 0
+# 이 설치본의 실행기만 끔(실행기가 웹 서버도 함께 끔)
+/usr/bin/pkill -TERM -f "$LAUNCHER" 2>/dev/null
+for _ in $(seq 1 20); do /usr/bin/pgrep -f "$R/" >/dev/null || break; sleep 0.5; done
+/usr/bin/pkill -KILL -f "$R/" 2>/dev/null || true
+ask 'display dialog "NCH 를 껐습니다.
+
+NCH has been stopped." buttons {"확인"} default button 1 with title "NCH" giving up after 10' >/dev/null
+exit 0

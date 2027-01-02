@@ -50,6 +50,7 @@ export const DICT: Record<string, string> = {
   '계정이 없으면 서버에서': 'If you have no account, create one on the server with',
   '로 먼저 만드세요.': 'first.',
   '운영자 아이디와 암호를 입력해주세요.': 'Please enter your operator ID and password.',
+  'NCH 서버에 연결할 수 없습니다. NCH가 켜져 있는지 확인하세요.': 'Cannot connect to the NCH server. Check that NCH is running.',
 
   // components/Sidebar.tsx
   '실행': 'Run',

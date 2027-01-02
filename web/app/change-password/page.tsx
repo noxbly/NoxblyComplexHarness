@@ -35,7 +35,7 @@ function ChangeForm() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password, passwordConfirm: confirm }),
-      });
+      }).catch(() => { throw new Error(t('NCH 서버에 연결할 수 없습니다. NCH가 켜져 있는지 확인하세요.')); }); // 서버가 꺼져 있을 때 브라우저 원문 대신 안내
       const j = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(j.error || t('바꾸지 못했습니다 ({status})', { status: r.status }));
       window.location.href = safeNext(params.get('next'));
