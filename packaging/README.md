@@ -24,6 +24,8 @@ node packaging/windows/build.js
 - 내려받은 구성 요소는 `dist/cache` 에 남아 다음 빌드부터는 다시 받지 않습니다.
 - `--no-installer` 를 붙이면 `dist/stage/NCH`(설치될 폴더 모양)까지만 만듭니다.
 - 판 태그(`v1.4.1` 등)를 올리면 GitHub Actions(`.github/workflows/windows-installer.yml`)가 같은 빌드를 하고, 설치·실행 시험 뒤 Releases 초안에 올립니다.
+- Releases 에는 `NCH-Setup-<판>-x64.exe` 와 판 번호 없는 같은 파일 `NCH-Setup-x64.exe`(각각 `.sha256`)를 올립니다. 게시한 최신 판은 늘 같은 주소로 받을 수 있습니다: https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-Setup-x64.exe
+  (초안·시험판(pre-release)은 "최신"에 들어가지 않으므로 게시해야 이 주소가 새 판을 가리킵니다)
 
 ## 설치하면
 

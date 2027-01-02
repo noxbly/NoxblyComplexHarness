@@ -78,7 +78,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $files = Get-ChildItem dist\NCH-Setup-*-x64.exe, dist\NCH-Setup-*-x64.exe.sha256 | ForEach-Object { $_.FullName }
+          # 판 번호 없는 이름으로도 하나 더 올림 → https://github.com/<저장소>/releases/latest/download/NCH-Setup-x64.exe 가 늘 최신 게시판
+          $exe = Get-ChildItem dist\NCH-Setup-*-x64.exe | Select-Object -First 1
+          Copy-Item $exe.FullName dist\NCH-Setup-x64.exe
+          $h = (Get-FileHash dist\NCH-Setup-x64.exe -Algorithm SHA256).Hash.ToLower()
+          [IO.File]::WriteAllText("$PWD\dist\NCH-Setup-x64.exe.sha256", "$h  NCH-Setup-x64.exe`n")
+          $files = Get-ChildItem dist\NCH-Setup-*.exe, dist\NCH-Setup-*.exe.sha256 | ForEach-Object { $_.FullName }
           gh release view "${{ github.ref_name }}" 2>$null
-          if ($LASTEXITCODE) { gh release create "${{ github.ref_name }}" --draft --title "NCH ${{ github.ref_name }}" --notes "Windows 설치 파일 (코드 서명 없음 — SmartScreen 경고가 뜨면 '추가 정보 → 실행')" @files }
+          if ($LASTEXITCODE) { gh release create "${{ github.ref_name }}" --draft --title "NCH ${{ github.ref_name }}" --notes "Windows 설치 파일 (코드 서명 없음 — SmartScreen 경고가 뜨면 '추가 정보 → 실행'). NCH-Setup-x64.exe 는 판 번호 없는 같은 파일(고정 주소용)" @files }
           else { gh release upload "${{ github.ref_name }}" @files --clobber }
