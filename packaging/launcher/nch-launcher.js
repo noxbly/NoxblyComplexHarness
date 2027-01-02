@@ -16,6 +16,7 @@
  *   4) 웹 서버를 127.0.0.1 에서만 켜고, 준비되면 브라우저로 연다. 이 창을 닫으면 NCH 도 꺼진다.
  *
  * 환경 변수(시험용): NCH_PORT(기본 9999), NCH_DATA_DIR, NCH_NO_BROWSER=1
+ *   NCH_READY_FILE: 준비되면(또는 이미 켜져 있으면) 이 파일에 주소를 씀 — macOS 앱이 "NCH 끄기" 창을 띄울 때 씀
  */
 'use strict';
 const fs = require('fs');
@@ -145,6 +146,7 @@ async function main() {
     if (looksLikeNch(first)) {
       console.log(`\nNCH 가 이미 켜져 있습니다. 브라우저를 엽니다 → ${url}\nNCH is already running. Opening the browser.`);
       openBrowser(url);
+      if (process.env.NCH_READY_FILE) { try { fs.writeFileSync(process.env.NCH_READY_FILE, `already ${url}\n`); } catch { /* 무시 */ } }
       setTimeout(() => process.exit(0), 1500);
       return;
     }
@@ -203,6 +205,7 @@ async function main() {
   console.log(`\n✔ NCH 가 켜졌습니다 → ${url}\n  처음 로그인: root / root1234! (로그인하면 바로 바꾸게 됩니다)\n` +
     `  이 창을 닫으면 NCH 가 꺼집니다. / Closing this window stops NCH.\n`);
   openBrowser(url);
+  if (process.env.NCH_READY_FILE) { try { fs.writeFileSync(process.env.NCH_READY_FILE, `ready ${url}\n`); } catch { /* 무시 */ } }
 }
 
 main().catch((e) => { console.error(e); process.exitCode = 1; });

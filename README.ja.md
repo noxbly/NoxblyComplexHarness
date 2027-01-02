@@ -62,6 +62,8 @@
 
 **Linux パッケージ**（x64）：Ubuntu・Debian は [nch_amd64.deb](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/nch_amd64.deb) をダウンロードして `sudo apt install ./nch_amd64.deb` の後 `nch`、その他のディストリビューションは [nch-linux-x64.tar.gz](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/nch-linux-x64.tar.gz) を展開して `./nch` を実行します。
 
+**macOS**（Apple Silicon・Intel）：ターミナルで `curl -fsSL https://raw.githubusercontent.com/noxbly/NoxblyComplexHarness/main/packaging/macos/install.sh | bash` を実行するとインストールして起動します。[Apple Silicon .dmg](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-macOS-arm64.dmg)・[Intel .dmg](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-macOS-x64.dmg) もありますが、Apple の署名がないため初回は **システム設定 → プライバシーとセキュリティ → このまま開く** が必要です。
+
 ソースから実行する場合：
 
 ```bash

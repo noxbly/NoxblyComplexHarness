@@ -62,6 +62,8 @@
 
 **Linux 설치 파일**(x64): Ubuntu·Debian 은 [nch_amd64.deb](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/nch_amd64.deb)를 받아 `sudo apt install ./nch_amd64.deb` 후 `nch`, 그 밖의 배포판은 [nch-linux-x64.tar.gz](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/nch-linux-x64.tar.gz)를 풀고 `./nch` 를 실행합니다.
 
+**macOS 설치 파일**(Apple Silicon·Intel): 터미널에서 `curl -fsSL https://raw.githubusercontent.com/noxbly/NoxblyComplexHarness/main/packaging/macos/install.sh | bash` 한 줄이면 설치되고 바로 실행됩니다. [Apple Silicon .dmg](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-macOS-arm64.dmg) · [Intel .dmg](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-macOS-x64.dmg)도 있지만, Apple 서명이 없어 처음에 **시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기**를 눌러야 합니다.
+
 소스에서 직접 실행하려면:
 
 ```bash

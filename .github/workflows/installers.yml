@@ -1,8 +1,8 @@
-# 설치 파일 자동 빌드 (코드 서명 없음) — Windows x64(.exe) · Linux x64(.deb·.tar.gz)
+# 설치 파일 자동 빌드 (코드 서명 없음) — Windows x64(.exe) · Linux x64(.deb·.tar.gz) · macOS arm64·x64(.dmg·.tar.gz)
 # - 판 태그(v1.4.1 등)를 올리면: 운영체제별 빌드 → 설치·실행 시험 → 모두 통과하면 Releases 초안 하나에 전부 올림
 # - Actions 화면에서 직접 실행(workflow_dispatch)하면: 빌드·시험 후 결과를 Artifacts 로만 남김
 # 판 번호 없는 같은 파일도 함께 올림 → releases/latest/download/<이름> 이 늘 최신 게시판
-#   NCH-Setup-x64.exe · nch_amd64.deb · nch-linux-x64.tar.gz
+#   NCH-Setup-x64.exe · nch_amd64.deb · nch-linux-x64.tar.gz · NCH-macOS-arm64.dmg · NCH-macOS-x64.dmg · nch-macos-arm64.tar.gz · nch-macos-x64.tar.gz
 name: installers
 
 on:
@@ -155,9 +155,86 @@ jobs:
             dist/nch-*.tar.gz
             dist/nch-*.tar.gz.sha256
 
+  macos:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: arm64
+            runner: macos-15
+          - arch: x64
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: 판 번호 확인 (태그 = web/package.json version)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          v=$(node -p "require('./web/package.json').version")
+          [ "v$v" = "${{ github.ref_name }}" ] || { echo "태그 ${{ github.ref_name }} 와 web/package.json version($v)이 다릅니다"; exit 1; }
+
+      - name: 빌드
+        run: node packaging/macos/build.js --arch ${{ matrix.arch }}
+
+      - name: .tar.gz 풀어서 실행 시험
+        run: |
+          t=$(ls dist/nch-*-macos-${{ matrix.arch }}.tar.gz | head -1)
+          mkdir -p "$RUNNER_TEMP/app" && tar -xzf "$t" -C "$RUNNER_TEMP/app"
+          A="$RUNNER_TEMP/app/NCH.app"
+          codesign --verify --deep --strict "$A"
+          file "$A/Contents/Resources/nch/runtime/node/bin/node"
+          export NCH_PORT=9999 NCH_NO_BROWSER=1 NCH_NO_DIALOG=1 NCH_DATA_DIR="$RUNNER_TEMP/nch-data"
+          "$A/Contents/MacOS/NCH" > "$RUNNER_TEMP/nch.out" 2>&1 &
+          ok=0
+          for i in $(seq 1 60); do
+            sleep 2
+            if curl -fsS http://127.0.0.1:9999/login | grep -q NCH; then ok=1; break; fi
+          done
+          cat "$RUNNER_TEMP/nch.out"
+          [ "$ok" = 1 ] || { echo 'NCH 로그인 화면이 열리지 않았습니다'; exit 1; }
+          lsof -nP -iTCP:9999 -sTCP:LISTEN | grep -q '127.0.0.1:9999' || { echo '127.0.0.1 이 아닌 주소에서 열려 있음'; lsof -nP -iTCP:9999 -sTCP:LISTEN; exit 1; }
+          R="$A/Contents/Resources/nch"
+          "$R/runtime/python/bin/python3" -m aider --version
+          cd "$R/app" && PLAYWRIGHT_BROWSERS_PATH=0 "$R/runtime/node/bin/node" -e "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.setContent('<h1>ok</h1>');console.log('chromium',await p.textContent('h1'),b.version());await b.close()})()"
+          pkill -f "$A/Contents/" || true
+          # 실행 뒤에도 서명 봉인이 그대로인지(앱 묶음 안에 파일을 쓰지 않았는지)
+          codesign --verify --deep --strict "$A"
+
+      - name: .dmg 열어 보기
+        run: |
+          d=$(ls dist/NCH-*-macOS-${{ matrix.arch }}.dmg | head -1)
+          hdiutil verify "$d"
+          mp=$(hdiutil attach -nobrowse -readonly "$d" | awk -F'\t' '/\/Volumes\//{print $NF}' | tail -1)
+          ls -la "$mp"
+          test -x "$mp/NCH.app/Contents/MacOS/NCH"
+          test -L "$mp/Applications"
+          hdiutil detach "$mp"
+
+      - name: 판 번호 없는 이름으로도 복사
+        run: |
+          cd dist
+          a=${{ matrix.arch }}
+          cp NCH-*-macOS-$a.dmg NCH-macOS-$a.dmg && shasum -a 256 NCH-macOS-$a.dmg > NCH-macOS-$a.dmg.sha256
+          cp nch-*-macos-$a.tar.gz nch-macos-$a.tar.gz && shasum -a 256 nch-macos-$a.tar.gz > nch-macos-$a.tar.gz.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nch-macos-${{ matrix.arch }}
+          path: |
+            dist/NCH-*-macOS-*.dmg
+            dist/NCH-*-macOS-*.dmg.sha256
+            dist/nch-*-macos-*.tar.gz
+            dist/nch-*-macos-*.tar.gz.sha256
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [windows, linux]
+    needs: [windows, linux, macos]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v5
@@ -176,5 +253,5 @@ jobs:
             gh release upload "$tag" dist/* --clobber
           else
             gh release create "$tag" --draft --title "NCH $tag" \
-              --notes "설치 파일 (코드 서명 없음). 판 번호 없는 이름(NCH-Setup-x64.exe · nch_amd64.deb · nch-linux-x64.tar.gz)은 같은 파일의 고정 주소용입니다." dist/*
+              --notes "설치 파일 (코드 서명 없음). 판 번호 없는 이름(NCH-Setup-x64.exe · nch_amd64.deb · nch-linux-x64.tar.gz · NCH-macOS-*.dmg · nch-macos-*.tar.gz)은 같은 파일의 고정 주소용입니다." dist/*
           fi
