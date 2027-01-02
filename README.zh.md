@@ -62,7 +62,7 @@
 
 **Linux 安装包**（x64）：Ubuntu/Debian 下载 [nch_amd64.deb](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/nch_amd64.deb)，执行 `sudo apt install ./nch_amd64.deb` 后运行 `nch`；其他发行版解压 [nch-linux-x64.tar.gz](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/nch-linux-x64.tar.gz) 后运行 `./nch`。
 
-**macOS 安装包**（Apple Silicon·Intel）：在终端运行 `curl -fsSL https://raw.githubusercontent.com/noxbly/NoxblyComplexHarness/main/packaging/macos/install.sh | bash` 即可安装并启动。也提供 [Apple Silicon .dmg](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-macOS-arm64.dmg) 和 [Intel .dmg](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-macOS-x64.dmg)，但未经 Apple 签名，首次运行需在 **系统设置 → 隐私与安全性 → 仍要打开** 中允许。
+**macOS 安装包**（Apple Silicon·Intel）：在终端运行 `curl -fsSL https://raw.githubusercontent.com/noxbly/NoxblyComplexHarness/main/packaging/macos/install.sh | bash` 即可安装到 Finder 的 **应用程序**（`/Applications`）并启动（若该账户无权写入，则安装到 `~/Applications`）。也提供 [Apple Silicon .dmg](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-macOS-arm64.dmg) 和 [Intel .dmg](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-macOS-x64.dmg)，但未经 Apple 签名，首次运行需在 **系统设置 → 隐私与安全性 → 仍要打开** 中允许。
 
 从源码运行：
 

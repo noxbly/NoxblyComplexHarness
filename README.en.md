@@ -62,7 +62,7 @@ Browser ──▶ web/ (Next.js, port 9999) ──▶ harness.py · migrate-*.py
 
 **Linux packages** (x64): on Ubuntu/Debian download [nch_amd64.deb](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/nch_amd64.deb), run `sudo apt install ./nch_amd64.deb` and then `nch`; on other distributions extract [nch-linux-x64.tar.gz](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/nch-linux-x64.tar.gz) and run `./nch`.
 
-**macOS** (Apple Silicon / Intel): run `curl -fsSL https://raw.githubusercontent.com/noxbly/NoxblyComplexHarness/main/packaging/macos/install.sh | bash` in Terminal to install and launch it. [Apple Silicon .dmg](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-macOS-arm64.dmg) and [Intel .dmg](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-macOS-x64.dmg) are also available, but they are not signed by Apple, so the first time you must choose **System Settings → Privacy & Security → Open Anyway**.
+**macOS** (Apple Silicon / Intel): run `curl -fsSL https://raw.githubusercontent.com/noxbly/NoxblyComplexHarness/main/packaging/macos/install.sh | bash` in Terminal to install it into the Finder **Applications** folder (`/Applications`) and launch it (or `~/Applications` if your account cannot write there). [Apple Silicon .dmg](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-macOS-arm64.dmg) and [Intel .dmg](https://github.com/noxbly/NoxblyComplexHarness/releases/latest/download/NCH-macOS-x64.dmg) are also available, but they are not signed by Apple, so the first time you must choose **System Settings → Privacy & Security → Open Anyway**.
 
 To run from source:
 

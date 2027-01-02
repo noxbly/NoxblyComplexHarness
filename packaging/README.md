@@ -11,7 +11,7 @@
 | `linux/build.js` | Linux 용 — 같은 구성 요소를 받아 `.deb`(Ubuntu·Debian)와 `.tar.gz` 를 만듦 |
 | `linux/nch.png` | 아이콘 (시작 메뉴 항목) |
 | `macos/build.js` | macOS 용 — `NCH.app` 을 꾸며 ad-hoc 서명한 뒤 `.dmg` 와 `.tar.gz` 를 만듦 (`--arch arm64` / `--arch x64`) |
-| `macos/NCH` | `NCH.app` 실행 파일 — 서버를 켜고 "NCH 끄기" 창을 띄움 |
+| `macos/NCH` | `NCH.app` 실행 파일 — 서버를 뒤에서 켜고 "켜졌습니다" 창을 띄움, 켜져 있을 때 다시 실행하면 "NCH 끄기" 창 |
 | `macos/install.sh` | 터미널 한 줄 설치 스크립트 |
 | `macos/nch.icns` | 아이콘 |
 | `../.github/workflows/installers.yml` | 판 태그를 올리면 Windows·Linux·macOS 를 빌드·시험하고 Releases 초안 하나에 올림 |
@@ -76,10 +76,10 @@ node packaging/macos/build.js --arch x64    # Intel 용 (Intel Mac 에서)
 
 | 방법 | 설치 | 처음 실행할 때 |
 |---|---|---|
-| **터미널 한 줄**(추천) | `curl -fsSL https://raw.githubusercontent.com/noxbly/NoxblyComplexHarness/main/packaging/macos/install.sh | bash` | 경고 없이 바로 실행 (curl 로 받은 파일에는 "인터넷에서 받은 파일" 표시가 붙지 않음) |
+| **터미널 한 줄**(추천) | `curl -fsSL https://raw.githubusercontent.com/noxbly/NoxblyComplexHarness/main/packaging/macos/install.sh | bash` | 경고 없이 바로 실행 (curl 로 받은 파일에는 "인터넷에서 받은 파일" 표시가 붙지 않음). 설치 위치는 `/Applications`, 그 폴더에 쓸 수 없는 계정이면 `~/Applications` — 다른 쪽에 남은 예전 NCH.app 은 지움. `NCH_INSTALL_DIR=<폴더>` 로 바꿀 수 있음 |
 | `.dmg` | 열어서 `NCH` 를 `Applications` 로 끌어다 놓기 | ⚠️ "확인되지 않은 개발자" 창 → **시스템 설정 → 개인정보 보호 및 보안 → 그래도 열기** (macOS 15 부터 Control+클릭 우회 안 됨) |
 
-- 실행하면 브라우저에 `http://127.0.0.1:9999` 가 열리고 "NCH 가 켜져 있습니다" 창이 뜹니다. 그 창의 **NCH 끄기** 로 끕니다.
+- 실행하면 브라우저에 `http://127.0.0.1:9999` 가 열리고 "NCH 가 켜졌습니다" 창이 뜹니다([확인]을 눌러도 계속 켜져 있음). 끄려면 NCH 를 한 번 더 실행해 **NCH 끄기** 를 누릅니다.
 - 데이터는 `~/Library/Application Support/NCH` 에 있고, 앱을 지워도 남습니다.
 - 지원: macOS 13.5 이상(Node 24 기준). Apple Silicon 은 `arm64`, Intel 은 `x64` 판.
 - 판 번호 없는 고정 주소: `releases/latest/download/NCH-macOS-arm64.dmg` · `NCH-macOS-x64.dmg` · `nch-macos-arm64.tar.gz` · `nch-macos-x64.tar.gz`
